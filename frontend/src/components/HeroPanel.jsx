@@ -2,19 +2,11 @@ import React, { useState } from 'react';
 import churchHeroImg from '../assets/church-hero.webp';
 import felegeSealImg from '../assets/felege-seal.webp';
 import { EthiopianCrossIcon } from './EthiopianCrossIcon';
-import { Language, MottoItem, TranslationContent } from '../data/translations';
 import { LanguageToggle } from './LanguageToggle';
 import { MapPin, Sparkles, X } from 'lucide-react';
 import styles from './HeroPanel.module.css';
 
-interface HeroPanelProps {
-  t: TranslationContent;
-  language: Language;
-  onLanguageChange: (lang: Language) => void;
-  layout: 'desktop' | 'tablet';
-}
-
-export const HeroPanel: React.FC<HeroPanelProps> = ({
+export const HeroPanel = ({
   t,
   language,
   onLanguageChange,
@@ -22,9 +14,9 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
 }) => {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [sealOpen, setSealOpen] = useState(false);
-  const [activeMotto, setActiveMotto] = useState<MottoItem | null>(null);
+  const [activeMotto, setActiveMotto] = useState(null);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -38,7 +30,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
   if (layout === 'tablet') {
     return (
       <header
-        className={`relative overflow-hidden rounded-3xl flex flex-col justify-between p-6 sm:p-8 text-white ${styles.tabletHeader}`}
+        className={`relative overflow-hidden rounded-3xl flex flex-col justify-between p-5 sm:p-6 text-white ${styles.tabletHeader}`}
       >
         <img
           src={churchHeroImg}
@@ -58,7 +50,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
               <img
                 src={felegeSealImg}
                 alt="Felege Mihret Seal"
-                className="h-14 w-14 rounded-full object-cover"
+                className="h-12 w-12 rounded-full object-cover"
               />
             </button>
             <div>
@@ -68,7 +60,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
                   1979 E.C. · Woldiya
                 </span>
               </div>
-              <h1 className={`font-serif text-3xl font-bold tracking-tight text-white mt-1 mb-0 ${styles.titleShadow}`}>
+              <h1 className={`font-serif text-3xl font-bold tracking-tight text-white mt-0.5 mb-0 ${styles.titleShadow}`}>
                 {t.brandName}
               </h1>
               <p className="text-sm font-semibold text-[#E5B53B] mb-0">
@@ -86,7 +78,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
 
         {sealOpen && (
           <div
-            className={`relative z-20 mt-3 rounded-2xl px-4 py-3 text-xs text-white/90 flex items-center justify-between gap-3 ${styles.parishPopover}`}
+            className={`relative z-20 mt-2 rounded-2xl px-4 py-2.5 text-xs text-white/90 flex items-center justify-between gap-3 ${styles.parishPopover}`}
           >
             <div className="flex items-center gap-2.5">
               <MapPin className="w-4 h-4 text-[#E5B53B] shrink-0" />
@@ -106,8 +98,8 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
           </div>
         )}
 
-        <div className="relative z-10 mt-6 flex flex-wrap items-end justify-between gap-3">
-          <p className="max-w-md text-sm text-white/90 leading-relaxed mb-0">
+        <div className="relative z-10 mt-4 flex flex-wrap items-end justify-between gap-3">
+          <p className="max-w-md text-xs sm:text-sm text-white/90 leading-relaxed mb-0">
             {t.heroSubtitle}
           </p>
           <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#F6D57A]">
@@ -169,32 +161,26 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
       <div className={`absolute inset-0 pointer-events-none ${styles.desktopHorizontalScrim}`} />
 
       <div className="relative z-10 max-w-lg">
-        <div className="flex items-center gap-3 mb-4">
-          <EthiopianCrossIcon className="w-8 h-8 drop-shadow-md" />
+        {/* Clean gold cross matching uploaded desktop design; clickable to reveal parish seal */}
+        <div className="mb-4">
           <button
             type="button"
             onClick={() => setSealOpen((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-full pl-1 pr-3 py-1 cursor-pointer ${styles.sealButton}`}
+            title={t.parishBadgeTitle}
+            className="bg-transparent border-0 p-0 transition-transform hover:scale-110 cursor-pointer"
           >
-            <img
-              src={felegeSealImg}
-              alt="Felege Mihret Seal"
-              className="w-7 h-7 rounded-full object-cover ring-1 ring-[#E5B53B]"
-            />
-            <span className="text-[11px] font-medium tracking-wide text-[#F7DC88]">
-              1979 ዓ.ም · St. Michael
-            </span>
+            <EthiopianCrossIcon className="w-8 h-8 drop-shadow-md" />
           </button>
         </div>
 
         {sealOpen && (
           <div
-            className={`mb-5 rounded-2xl p-4 shadow-2xl flex items-start gap-3.5 max-w-sm ${styles.parishPopover}`}
+            className={`mb-4 rounded-2xl p-3.5 shadow-2xl flex items-start gap-3 max-w-sm ${styles.parishPopover}`}
           >
             <img
               src={felegeSealImg}
               alt="Felege Mihret Sunday School Crest"
-              className="w-14 h-14 rounded-full object-cover ring-2 ring-[#E5B53B] shrink-0"
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-[#E5B53B] shrink-0"
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
@@ -217,25 +203,29 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
           </div>
         )}
 
-        <h1 className={`font-serif text-5xl xl:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08] mb-0 ${styles.titleShadow}`}>
+        <h1
+          className={`font-serif text-5xl xl:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08] mb-0 ${styles.titleShadow}`}
+        >
           {t.brandName}
         </h1>
 
-        <p className={`mt-2.5 mb-0 text-xl xl:text-2xl font-semibold text-[#E5B53B] ${styles.titleShadow}`}>
+        <p
+          className={`mt-2.5 mb-0 text-xl xl:text-2xl font-semibold text-[#E5B53B] ${styles.titleShadow}`}
+        >
           {t.brandAmharic}
         </p>
 
-        <div className={`my-5 ${styles.goldDividerBar}`} />
+        <div className={`my-4 ${styles.goldDividerBar}`} />
 
         <p className="text-base xl:text-[17px] text-white/92 leading-relaxed max-w-md mb-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
           {t.heroSubtitle}
         </p>
       </div>
 
-      <div className="relative z-10 flex flex-col gap-3">
+      <div className="relative z-10 flex flex-col gap-2.5">
         {activeMotto && (
           <div
-            className={`max-w-md rounded-xl px-4 py-2.5 text-xs text-white/95 shadow-lg flex items-center gap-2 ${styles.parishPopover}`}
+            className={`max-w-md rounded-xl px-4 py-2 text-xs text-white/95 shadow-lg flex items-center gap-2 ${styles.parishPopover}`}
           >
             <Sparkles className="w-3.5 h-3.5 text-[#E5B53B] shrink-0" />
             <span>

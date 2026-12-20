@@ -1,16 +1,6 @@
 import React from 'react';
 
-interface EthiopianCrossIconProps {
-  className?: string;
-}
-
-/**
- * Ornate Ethiopian processional cross emblem matching the gold crest
- * on both the Felege Mihret desktop and mobile sign-in designs.
- */
-export const EthiopianCrossIcon: React.FC<EthiopianCrossIconProps> = ({
-  className = 'w-7 h-7',
-}) => (
+export const EthiopianCrossIcon = ({ className = 'w-7 h-7' }) => (
   <svg
     viewBox="0 0 64 64"
     fill="none"
