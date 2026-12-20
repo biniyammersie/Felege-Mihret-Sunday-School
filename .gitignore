@@ -4,6 +4,7 @@ frontend/node_modules/
 frontend/dist/
 dist/
 .vite/
+*.tsbuildinfo
 
 # Environment & editor files
 .env
