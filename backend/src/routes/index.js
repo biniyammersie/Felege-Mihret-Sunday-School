@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import bibleRoutes from './bible.js';
 
 const router = Router();
 
@@ -9,6 +10,8 @@ router.get('/health', (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+router.use('/bible', bibleRoutes);
 
 // Future feature routes will be mounted here:
 // router.use('/auth', authRoutes);

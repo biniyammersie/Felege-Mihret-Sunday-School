@@ -37,20 +37,20 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
     return chosen;
   }, []);
 
-  const fetchQuote = useCallback(async (index, signal) => {
+  const fetchQuote = useCallback(async (index, isCancelledRef) => {
     setLoading(true);
     setError('');
     const selected = bibleReferences[index];
     try {
-      const data = await getBilingualVerse(selected, signal);
-      if (signal?.aborted) return;
+      const data = await getBilingualVerse(selected);
+      if (isCancelledRef?.cancelled) return;
       setQuote(data);
     } catch (err) {
-      if (err?.name === 'AbortError' || signal?.aborted) return;
+      if (isCancelledRef?.cancelled) return;
       setError('Unable to load Bible verses. Please try again.');
       setQuote(null);
     } finally {
-      if (!signal?.aborted) {
+      if (!isCancelledRef?.cancelled) {
         setLoading(false);
       }
     }
@@ -58,15 +58,15 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
 
   // Load current verse and reset 10-second timer whenever index changes
   useEffect(() => {
-    const controller = new AbortController();
-    fetchQuote(currentIndex, controller.signal);
+    const state = { cancelled: false };
+    fetchQuote(currentIndex, state);
 
     const timer = window.setInterval(() => {
       setCurrentIndex((prev) => pickNextIndex(prev));
     }, 10000);
 
     return () => {
-      controller.abort();
+      state.cancelled = true;
       window.clearInterval(timer);
     };
   }, [currentIndex, fetchQuote, pickNextIndex]);

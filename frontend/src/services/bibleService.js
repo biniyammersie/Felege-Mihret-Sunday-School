@@ -1,8 +1,10 @@
 const ENGLISH_API = 'https://bible-api.com';
-const AMHARIC_API = 'https://openamharicbible.vercel.app/api/am';
+const AMHARIC_PROXY = '/api/amharic-bible';
+const AMHARIC_BACKEND = 'http://localhost:5000/api/bible/amharic';
 
-// In-memory cache to avoid redundant network requests on repeated verses
+// Cache resolved verses and dedupe concurrent requests across mobile/desktop mounts
 const verseCache = new Map();
+const inFlightCache = new Map();
 
 export const extractAmharicText = (data) => {
   if (!data) return '';
@@ -30,42 +32,72 @@ export async function getEnglishVerse(reference, signal) {
 }
 
 export async function getAmharicVerse(book, chapter, verse, signal) {
-  const url =
-    `${AMHARIC_API}/books/${encodeURIComponent(book)}` +
-    `/chapters/${chapter}/${verse}`;
-  const response = await fetch(url, { signal });
-  if (!response.ok) {
-    throw new Error('Failed to fetch Amharic Bible verse');
+  const path = `/books/${encodeURIComponent(book)}/chapters/${chapter}/${verse}`;
+  const endpoints = [`${AMHARIC_PROXY}${path}`, `${AMHARIC_BACKEND}${path}`];
+
+  let lastError = null;
+  for (const url of endpoints) {
+    try {
+      const response = await fetch(url, { signal });
+      if (!response.ok) {
+        lastError = new Error(`Amharic Bible endpoint returned ${response.status}`);
+        continue;
+      }
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        lastError = new Error('Unexpected non-JSON response from Amharic proxy');
+        continue;
+      }
+      return await response.json();
+    } catch (err) {
+      if (err?.name === 'AbortError' || signal?.aborted) throw err;
+      lastError = err;
+    }
   }
-  return response.json();
+
+  throw lastError || new Error('Failed to fetch Amharic Bible verse');
 }
 
-export async function getBilingualVerse(entry, signal) {
+export async function getBilingualVerse(entry) {
   const cacheKey = entry.english;
   if (verseCache.has(cacheKey)) {
     return verseCache.get(cacheKey);
   }
 
-  const amharicVerseNum = entry.amharicVerse ?? entry.verse;
-
-  const [english, amharicRaw] = await Promise.all([
-    getEnglishVerse(entry.english, signal),
-    getAmharicVerse(entry.amharicBook, entry.chapter, amharicVerseNum, signal),
-  ]);
-
-  const amharicText = extractAmharicText(amharicRaw);
-  if (!english.text || !amharicText) {
-    throw new Error('Incomplete Bible verse translation received');
+  if (inFlightCache.has(cacheKey)) {
+    return inFlightCache.get(cacheKey);
   }
 
-  const result = {
-    english: english.text,
-    amharic: amharicText,
-    amharicBookName: amharicRaw?.book || '',
-    reference: english.reference || entry.english,
-    topic: entry.topic,
-  };
+  const amharicVerseNum = entry.amharicVerse ?? entry.verse;
 
-  verseCache.set(cacheKey, result);
-  return result;
+  const requestPromise = (async () => {
+    const [english, amharicRaw] = await Promise.all([
+      getEnglishVerse(entry.english),
+      getAmharicVerse(entry.amharicBook, entry.chapter, amharicVerseNum),
+    ]);
+
+    const amharicText = extractAmharicText(amharicRaw);
+    if (!english.text || !amharicText) {
+      throw new Error('Incomplete Bible verse translation received');
+    }
+
+    const result = {
+      english: english.text,
+      amharic: amharicText,
+      amharicBookName: amharicRaw?.book || '',
+      reference: english.reference || entry.english,
+      topic: entry.topic,
+    };
+
+    verseCache.set(cacheKey, result);
+    return result;
+  })();
+
+  inFlightCache.set(cacheKey, requestPromise);
+
+  try {
+    return await requestPromise;
+  } finally {
+    inFlightCache.delete(cacheKey);
+  }
 }
