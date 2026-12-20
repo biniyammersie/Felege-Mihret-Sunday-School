@@ -1,0 +1,78 @@
+.bibleCard {
+  background: linear-gradient(135deg, #4b0713 0%, #5e0a19 58%, #3b040e 100%);
+  color: #ffffff;
+  border: 1px solid rgba(229, 181, 59, 0.36);
+  box-shadow: 0 12px 28px rgba(75, 13, 24, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.bibleCardDark {
+  background: linear-gradient(135deg, #2b0610 0%, #3d0917 60%, #1d040a 100%);
+  border: 1px solid rgba(229, 181, 59, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.topicBadge {
+  border: 1px solid rgba(229, 181, 59, 0.55);
+  background-color: rgba(229, 181, 59, 0.14);
+  color: #f6d57a;
+}
+
+.englishVerse {
+  font-family: Georgia, 'Playfair Display', serif;
+  color: #ffffff;
+  line-height: 1.42;
+}
+
+.verseDivider {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e5b53b, transparent);
+}
+
+.amharicVerse {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  color: #f6dda0;
+  line-height: 1.55;
+}
+
+.nextVerseBtn {
+  background-color: #e5b53b !important;
+  border-color: #e5b53b !important;
+  color: #3d050f !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.18s ease, transform 0.15s ease !important;
+}
+
+.nextVerseBtn:hover:not(:disabled) {
+  background-color: #f3cc65 !important;
+  transform: translateY(-1px);
+}
+
+.nextVerseBtn:disabled {
+  opacity: 0.65;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #65d69a;
+  box-shadow: 0 0 6px rgba(101, 214, 154, 0.8);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}

@@ -28,6 +28,7 @@ import { MezmurPage } from '../pages/MezmurPage';
 import { ProfilePage } from '../pages/ProfilePage';
 import { SchoolHistoryPage } from '../pages/SchoolHistoryPage';
 import { VolunteerPage } from '../pages/VolunteerPage';
+import { BibleQuote } from './BibleQuote';
 import { HomeSidebar } from './HomeSidebar';
 import { ChurchTileImage } from './HomeTileIcons';
 import { LanguageToggle } from './LanguageToggle';
@@ -322,40 +323,8 @@ export const HomeDashboard = ({
 
               {/* 3-Column Highlight Row */}
               <div className="grid grid-cols-12 gap-3 shrink-0">
-                <div
-                  className={`col-span-12 lg:col-span-6 rounded-2xl p-4 flex flex-col justify-between ${
-                    styles.continueCard
-                  } ${isDark ? styles.continueCardDark : ''}`}
-                >
-                  <div>
-                    <span className="text-[10px] font-bold tracking-[0.14em] text-[#E5B53B] uppercase">
-                      {t.continueLearning.eyebrow}
-                    </span>
-                    <h3 className="font-serif text-xl font-bold text-white mt-0.5 mb-0.5">
-                      {t.continueLearning.title}
-                    </h3>
-                    <p className="text-xs text-white/80 mb-2.5">
-                      {t.continueLearning.subtitle}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className={`${styles.progressTrack} mb-2`}>
-                      <div className={styles.progressFill} style={{ width: '60%' }} />
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-white/85">
-                        {t.continueLearning.progressText}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveSection('courses')}
-                        className="btn btn-sm rounded-xl bg-[#E5B53B] hover:bg-[#D9A62A] text-[#3D050F] font-semibold px-3.5 py-1.5 text-xs border-0"
-                      >
-                        {t.continueLearning.buttonDesktop}
-                      </button>
-                    </div>
-                  </div>
+                <div className="col-span-12 lg:col-span-6 flex">
+                  <BibleQuote theme={theme} />
                 </div>
 
                 <div
@@ -725,37 +694,8 @@ export const HomeDashboard = ({
               </div>
             </div>
 
-            {/* Mobile Continue Learning */}
-            <div
-              className={`rounded-2xl p-3.5 ${styles.continueCard} ${
-                isDark ? styles.continueCardDark : ''
-              }`}
-            >
-              <span className="text-[10px] font-bold tracking-[0.14em] text-[#E5B53B] uppercase">
-                {t.continueLearning.eyebrow}
-              </span>
-              <h3 className="font-serif text-lg font-bold text-white mt-0.5 mb-0">
-                {t.continueLearning.title}
-              </h3>
-              <p className="text-[11px] text-white/80 mb-2">
-                {t.continueLearning.subtitle}
-              </p>
-              <div className={`${styles.progressTrack} mb-2`}>
-                <div className={styles.progressFill} style={{ width: '60%' }} />
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-white/85">
-                  {t.continueLearning.mobileProgressText}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveSection('courses')}
-                  className="btn btn-sm rounded-xl bg-[#E5B53B] text-[#3D050F] font-bold px-3.5 py-1 text-xs border-0"
-                >
-                  {t.continueLearning.buttonMobile}
-                </button>
-              </div>
-            </div>
+            {/* Mobile Bible Quote of the Moment */}
+            <BibleQuote compact theme={theme} />
 
             {/* Mobile 2-Column Info Cards */}
             <div className="grid grid-cols-2 gap-2.5">
