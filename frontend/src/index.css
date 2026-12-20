@@ -26,6 +26,12 @@
     background-color: #fdf8ee;
     color: #4b0d18;
     margin: 0;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  :root[data-theme="dark"] body {
+    background-color: #14060a;
+    color: #f6ece0;
   }
 
   ::selection {

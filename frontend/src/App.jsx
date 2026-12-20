@@ -17,8 +17,17 @@ const getInitialPage = () => {
   return 'signin';
 };
 
+const getInitialTheme = () => {
+  if (typeof window !== 'undefined') {
+    const stored = window.localStorage.getItem('felege-theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+  }
+  return 'light';
+};
+
 export const App = () => {
   const [language, setLanguage] = useState('en');
+  const [theme, setTheme] = useState(getInitialTheme);
   const [mobileSealInfoOpen, setMobileSealInfoOpen] = useState(false);
   const [page, setPage] = useState(getInitialPage);
   const [session, setSession] = useState({
@@ -26,6 +35,15 @@ export const App = () => {
     userId: 'FM-0248',
     name: 'Selam',
   });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('felege-theme', theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     const onHashChange = () => {
@@ -57,6 +75,8 @@ export const App = () => {
         onLanguageChange={setLanguage}
         session={session}
         onSignOut={handleSignOut}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
     );
   }

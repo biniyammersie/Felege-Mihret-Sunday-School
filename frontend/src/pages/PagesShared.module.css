@@ -116,3 +116,34 @@
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(75, 13, 24, 0.25);
 }
+
+:global([data-theme="dark"]) .surfaceCard,
+:global([data-theme="dark"]) .interactiveCard {
+  background-color: #230c13;
+  border-color: rgba(229, 181, 59, 0.25);
+  color: #f6ece0;
+}
+
+:global([data-theme="dark"]) .highlightedCard {
+  background-color: #2e131b;
+  border-color: #e5b53b;
+  color: #f6ece0;
+}
+
+:global([data-theme="dark"]) .pillTab {
+  background-color: #250b13;
+  border-color: rgba(229, 181, 59, 0.3);
+  color: #f6d57a;
+}
+
+:global([data-theme="dark"]) .pillTabActive {
+  background-color: #e5b53b;
+  border-color: #e5b53b;
+  color: #3d050f;
+}
+
+:global([data-theme="dark"]) .maroonOutlineBtn {
+  background-color: #250b13 !important;
+  border-color: rgba(229, 181, 59, 0.35) !important;
+  color: #f6d57a !important;
+}
