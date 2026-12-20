@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import styles from './SignInForm.module.css';
 
-export const SignInForm = ({ t, variant }) => {
+export const SignInForm = ({ t, variant, onAuthSuccess }) => {
   const isMobile = variant === 'mobile';
 
   const [view, setView] = useState('signin');
@@ -104,9 +104,17 @@ export const SignInForm = ({ t, variant }) => {
     setIsSubmitting(true);
     window.setTimeout(() => {
       setIsSubmitting(false);
+      if (onAuthSuccess) {
+        onAuthSuccess({
+          mode: 'student',
+          userId: identifier.trim().toUpperCase(),
+          name: 'Selam',
+        });
+        return;
+      }
       setSuccessMode('student');
       setView('success');
-    }, 650);
+    }, 450);
   };
 
   const handleResetSubmit = (e) => {
@@ -126,6 +134,15 @@ export const SignInForm = ({ t, variant }) => {
   };
 
   const handleGuestContinue = () => {
+    if (onAuthSuccess) {
+      onAuthSuccess({
+        mode: 'guest',
+        userId: 'GUEST',
+        name: 'Guest',
+        topic: activeTopic,
+      });
+      return;
+    }
     setSuccessMode('guest');
     setView('success');
   };

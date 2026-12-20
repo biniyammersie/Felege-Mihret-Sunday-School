@@ -1,17 +1,65 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import churchHeroImg from './assets/church-hero.webp';
 import felegeSealImg from './assets/felege-seal.webp';
 import { EthiopianCrossIcon } from './components/EthiopianCrossIcon';
 import { HeroPanel } from './components/HeroPanel';
+import { HomeDashboard } from './components/HomeDashboard';
 import { LanguageToggle } from './components/LanguageToggle';
 import { ParchmentFrame } from './components/ParchmentFrame';
 import { SignInForm } from './components/SignInForm';
 import { translations } from './data/translations';
 import styles from './App.module.css';
 
+const getInitialPage = () => {
+  if (typeof window !== 'undefined' && window.location.hash === '#home') {
+    return 'home';
+  }
+  return 'signin';
+};
+
 export const App = () => {
   const [language, setLanguage] = useState('en');
   const [mobileSealInfoOpen, setMobileSealInfoOpen] = useState(false);
+  const [page, setPage] = useState(getInitialPage);
+  const [session, setSession] = useState({
+    mode: 'student',
+    userId: 'FM-0248',
+    name: 'Selam',
+  });
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPage(window.location.hash === '#home' ? 'home' : 'signin');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleAuthSuccess = (nextSession) => {
+    setSession(nextSession);
+    setPage('home');
+    if (typeof window !== 'undefined') {
+      window.location.hash = '#home';
+    }
+  };
+
+  const handleSignOut = () => {
+    setPage('signin');
+    if (typeof window !== 'undefined') {
+      window.location.hash = '#signin';
+    }
+  };
+
+  if (page === 'home') {
+    return (
+      <HomeDashboard
+        language={language}
+        onLanguageChange={setLanguage}
+        session={session}
+        onSignOut={handleSignOut}
+      />
+    );
+  }
 
   const t = translations[language];
 
@@ -86,7 +134,11 @@ export const App = () => {
         </div>
 
         <div className="relative z-10 px-5 py-1.5 flex-1 min-h-0 overflow-y-auto flex flex-col justify-center max-w-md w-full mx-auto">
-          <SignInForm t={t} variant="mobile" />
+          <SignInForm
+            t={t}
+            variant="mobile"
+            onAuthSuccess={handleAuthSuccess}
+          />
         </div>
 
         <footer
@@ -118,7 +170,11 @@ export const App = () => {
           <div
             className={`card relative z-20 -mt-4 mx-5 rounded-3xl p-6 sm:p-7 ${styles.tabletCard}`}
           >
-            <SignInForm t={t} variant="light" />
+            <SignInForm
+              t={t}
+              variant="light"
+              onAuthSuccess={handleAuthSuccess}
+            />
           </div>
 
           <p className="mt-3.5 mb-0 text-center text-xs font-semibold tracking-[0.22em] text-[#580917]/65 uppercase">
@@ -148,7 +204,11 @@ export const App = () => {
           </div>
 
           <div className="my-auto mx-auto w-full max-w-[395px] py-2">
-            <SignInForm t={t} variant="light" />
+            <SignInForm
+              t={t}
+              variant="light"
+              onAuthSuccess={handleAuthSuccess}
+            />
           </div>
 
           <div className="text-center text-xs text-[#8A7B6D] shrink-0 pb-1">
