@@ -44,9 +44,13 @@
   border: 1px solid #e2d8c8 !important;
   color: #3d050f !important;
   border-radius: 0.75rem !important;
-  padding: 0.74rem 1rem !important;
+  padding: 0.72rem 1rem !important;
   font-size: 0.95rem !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.lightInputWithIcon {
+  padding-left: 2.65rem !important;
 }
 
 .lightInput::placeholder {

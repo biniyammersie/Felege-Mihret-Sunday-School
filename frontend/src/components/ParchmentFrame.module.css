@@ -1,0 +1,102 @@
+.parchmentCanvas {
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    #fffdf7 0%,
+    #fdf6e3 58%,
+    #f3dfb6 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.outerFrame {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border: 1.5px solid rgba(196, 152, 74, 0.72);
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 4px rgba(253, 246, 227, 0.65),
+    inset 0 0 0 5px rgba(196, 152, 74, 0.34);
+}
+
+.watermarkTopRight {
+  position: absolute;
+  top: 2.5rem;
+  right: 1.25rem;
+  width: 185px;
+  height: 185px;
+  opacity: 0.13;
+  pointer-events: none;
+  color: #b78836;
+}
+
+.watermarkBottomLeft {
+  position: absolute;
+  bottom: 2.25rem;
+  left: 1.25rem;
+  width: 185px;
+  height: 185px;
+  opacity: 0.13;
+  pointer-events: none;
+  color: #b78836;
+}
+
+.topCrest {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #f8e8c6 0%, #fdf6e3 100%);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bottomCrest {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #fdf6e3 0%, #f5e3be 100%);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: #c4984a;
+  pointer-events: none;
+}
+
+.cornerTL {
+  top: 5px;
+  left: 5px;
+}
+
+.cornerTR {
+  top: 5px;
+  right: 5px;
+  transform: scaleX(-1);
+}
+
+.cornerBL {
+  bottom: 5px;
+  left: 5px;
+  transform: scaleY(-1);
+}
+
+.cornerBR {
+  bottom: 5px;
+  right: 5px;
+  transform: scale(-1);
+}

@@ -14,22 +14,13 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { GuestTopic, TranslationContent } from '../data/translations';
 import styles from './SignInForm.module.css';
 
-type ActiveView = 'signin' | 'forgot' | 'free-access' | 'success';
-type SuccessMode = 'student' | 'guest';
-
-interface SignInFormProps {
-  t: TranslationContent;
-  variant: 'light' | 'mobile';
-}
-
-export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
+export const SignInForm = ({ t, variant }) => {
   const isMobile = variant === 'mobile';
 
-  const [view, setView] = useState<ActiveView>('signin');
-  const [successMode, setSuccessMode] = useState<SuccessMode>('student');
+  const [view, setView] = useState('signin');
+  const [successMode, setSuccessMode] = useState('student');
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -38,14 +29,14 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
   const [capsLock, setCapsLock] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [shakeForm, setShakeForm] = useState(false);
-  const [errors, setErrors] = useState<{ identifier?: string; password?: string }>({});
+  const [errors, setErrors] = useState({});
 
   const [resetIdentifier, setResetIdentifier] = useState('');
-  const [resetError, setResetError] = useState<string | undefined>();
+  const [resetError, setResetError] = useState(undefined);
   const [resetSending, setResetSending] = useState(false);
   const [resetSent, setResetSent] = useState(false);
 
-  const [selectedTopic, setSelectedTopic] = useState<GuestTopic>(
+  const [selectedTopic, setSelectedTopic] = useState(
     t.freeAccessView.topics[0]
   );
 
@@ -69,7 +60,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
     window.setTimeout(() => setShakeForm(false), 420);
   };
 
-  const handlePasswordKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handlePasswordKey = (e) => {
     if (typeof e.getModifierState === 'function') {
       setCapsLock(e.getModifierState('CapsLock'));
     }
@@ -82,7 +73,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
   };
 
   const validateSignIn = () => {
-    const nextErrors: { identifier?: string; password?: string } = {};
+    const nextErrors = {};
     const trimmedId = identifier.trim();
 
     if (!trimmedId) {
@@ -104,7 +95,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSignInSubmit = (e: React.FormEvent) => {
+  const handleSignInSubmit = (e) => {
     e.preventDefault();
     if (!validateSignIn()) {
       triggerShake();
@@ -118,7 +109,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
     }, 650);
   };
 
-  const handleResetSubmit = (e: React.FormEvent) => {
+  const handleResetSubmit = (e) => {
     e.preventDefault();
     const val = resetIdentifier.trim();
     if (!val) {
@@ -143,10 +134,12 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
     ? 'form-label flex items-center gap-2 text-[13px] font-semibold text-white mb-1.5'
     : 'form-label block text-sm font-semibold text-[#580917] mb-1.5';
 
-  const getInputClass = (hasError?: boolean) =>
+  const getInputClass = (hasError, withLeftIcon = false) =>
     isMobile
       ? `form-control ${styles.mobileInput} ${hasError ? styles.mobileInputError : ''}`
-      : `form-control ${styles.lightInput} ${hasError ? styles.lightInputError : ''}`;
+      : `form-control ${styles.lightInput} ${
+          withLeftIcon ? styles.lightInputWithIcon : ''
+        } ${hasError ? styles.lightInputError : ''}`;
 
   // 1. FORGOT PASSWORD VIEW
   if (view === 'forgot') {
@@ -239,17 +232,22 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
               <label htmlFor={`reset-id-${variant}`} className={labelClass}>
                 {t.forgotView.inputLabel}
               </label>
-              <input
-                id={`reset-id-${variant}`}
-                type="text"
-                value={resetIdentifier}
-                onChange={(e) => {
-                  setResetIdentifier(e.target.value);
-                  if (resetError) setResetError(undefined);
-                }}
-                placeholder={t.forgotView.inputPlaceholder}
-                className={getInputClass(Boolean(resetError))}
-              />
+              <div className="relative">
+                {!isMobile && (
+                  <UserRound className="w-4 h-4 text-[#8E8278] position-absolute top-50 start-0 translate-middle-y ms-3.5 pointer-events-none" />
+                )}
+                <input
+                  id={`reset-id-${variant}`}
+                  type="text"
+                  value={resetIdentifier}
+                  onChange={(e) => {
+                    setResetIdentifier(e.target.value);
+                    if (resetError) setResetError(undefined);
+                  }}
+                  placeholder={t.forgotView.inputPlaceholder}
+                  className={getInputClass(Boolean(resetError), !isMobile)}
+                />
+              </div>
               {resetError && (
                 <p
                   className={`mt-1.5 mb-0 flex items-center gap-1.5 text-xs ${
@@ -300,7 +298,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
         <button
           type="button"
           onClick={() => setView('signin')}
-          className={`btn btn-link p-0 text-decoration-none inline-flex items-center gap-1.5 text-xs font-semibold mb-4 ${
+          className={`btn btn-link p-0 text-decoration-none inline-flex items-center gap-1.5 text-xs font-semibold mb-3.5 ${
             isMobile
               ? 'text-[#F6D57A] hover:text-white'
               : 'text-[#580917]/75 hover:text-[#580917]'
@@ -330,14 +328,14 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
         </div>
 
         <p
-          className={`text-sm mb-4 leading-relaxed ${
+          className={`text-sm mb-3.5 leading-relaxed ${
             isMobile ? 'text-white/80' : 'text-[#6E6259]'
           }`}
         >
           {t.freeAccessView.subtitle}
         </p>
 
-        <div className="space-y-2.5 mb-5">
+        <div className="space-y-2 mb-4">
           {t.freeAccessView.topics.map((topic) => {
             const isSelected = activeTopic.id === topic.id;
             return (
@@ -345,7 +343,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
                 key={topic.id}
                 type="button"
                 onClick={() => setSelectedTopic(topic)}
-                className={`w-full text-left rounded-xl p-3 border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                className={`w-full text-left rounded-xl p-2.5 border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                   isMobile
                     ? isSelected
                       ? 'bg-[#E5B53B]/20 border-[#E5B53B] text-white'
@@ -489,7 +487,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
     >
       {!isMobile && (
         <div className="mb-5">
-          <h2 className="font-serif text-[1.95rem] sm:text-[2.1rem] font-bold text-[#580917] tracking-tight leading-tight mb-0">
+          <h2 className="font-serif text-[1.95rem] sm:text-[2.15rem] font-bold text-[#580917] tracking-tight leading-tight mb-0">
             {t.welcomeTitle}
           </h2>
           <p className="mt-1 mb-0 text-[15px] text-[#6E6259]">
@@ -508,7 +506,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
 
           {identifierType && (
             <span
-              className={`badge rounded-pill mb-2 text-[11px] font-medium px-2.5 py-1 ${
+              className={`badge rounded-pill mb-1.5 text-[11px] font-medium px-2.5 py-1 ${
                 isMobile
                   ? 'bg-[#E5B53B]/20 text-[#F6D57A]'
                   : 'bg-[#F4EBDA] text-[#580917]'
@@ -522,6 +520,10 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
         </div>
 
         <div className="relative">
+          {!isMobile && (
+            <UserRound className="w-4 h-4 text-[#8E8278] position-absolute top-50 start-0 translate-middle-y ms-3.5 pointer-events-none" />
+          )}
+
           <input
             id={`identifier-${variant}`}
             type="text"
@@ -535,7 +537,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
             }}
             placeholder={t.identifierPlaceholder}
             aria-invalid={Boolean(errors.identifier)}
-            className={`${getInputClass(Boolean(errors.identifier))} ${
+            className={`${getInputClass(Boolean(errors.identifier), !isMobile)} ${
               identifier ? 'pr-10' : ''
             }`}
           />
@@ -581,7 +583,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
 
           {capsLock && (
             <span
-              className={`badge rounded-pill mb-2 text-[11px] font-medium px-2.5 py-1 ${
+              className={`badge rounded-pill mb-1.5 text-[11px] font-medium px-2.5 py-1 ${
                 isMobile
                   ? 'bg-amber-400/20 text-amber-200'
                   : 'bg-amber-100 text-amber-800'
@@ -593,6 +595,10 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
         </div>
 
         <div className="relative">
+          {!isMobile && (
+            <Lock className="w-4 h-4 text-[#8E8278] position-absolute top-50 start-0 translate-middle-y ms-3.5 pointer-events-none" />
+          )}
+
           <input
             id={`password-${variant}`}
             type={showPassword ? 'text' : 'password'}
@@ -608,7 +614,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
             }}
             placeholder={t.passwordPlaceholder}
             aria-invalid={Boolean(errors.password)}
-            className={`${getInputClass(Boolean(errors.password))} pr-11`}
+            className={`${getInputClass(Boolean(errors.password), !isMobile)} pr-11`}
           />
 
           <button
@@ -642,7 +648,11 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
       </div>
 
       {/* Bootstrap form-check + Quick Demo Fill */}
-      <div className={`flex flex-wrap items-center justify-between gap-2 ${isMobile ? 'mb-3.5' : 'mb-4'}`}>
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 ${
+          isMobile ? 'mb-3.5' : 'mb-4'
+        }`}
+      >
         <div className="form-check m-0 flex items-center gap-2">
           <input
             id={`remember-${variant}`}
@@ -675,7 +685,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
         </button>
       </div>
 
-      {/* Action Buttons: Split Pill on Mobile vs Side-by-Side Bootstrap + Tailwind Buttons on Desktop/Tablet */}
+      {/* Action Buttons */}
       {isMobile ? (
         <div className={styles.splitPill}>
           <button

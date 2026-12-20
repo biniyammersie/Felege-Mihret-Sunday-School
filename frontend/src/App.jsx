@@ -4,12 +4,13 @@ import felegeSealImg from './assets/felege-seal.webp';
 import { EthiopianCrossIcon } from './components/EthiopianCrossIcon';
 import { HeroPanel } from './components/HeroPanel';
 import { LanguageToggle } from './components/LanguageToggle';
+import { ParchmentFrame } from './components/ParchmentFrame';
 import { SignInForm } from './components/SignInForm';
-import { Language, translations } from './data/translations';
+import { translations } from './data/translations';
 import styles from './App.module.css';
 
-export const App: React.FC = () => {
-  const [language, setLanguage] = useState<Language>('en');
+export const App = () => {
+  const [language, setLanguage] = useState('en');
   const [mobileSealInfoOpen, setMobileSealInfoOpen] = useState(false);
 
   const t = translations[language];
@@ -127,9 +128,9 @@ export const App: React.FC = () => {
       </section>
 
       {/* =========================================================
-          3. DESKTOP LAYOUT (>= 1024px) — 100% Viewport Fit
+          3. DESKTOP LAYOUT (>= 1024px) — Manuscript Parchment Split
          ========================================================= */}
-      <section className="hidden lg:grid lg:grid-cols-[56%_44%] xl:grid-cols-[58%_42%] h-dvh w-full overflow-hidden bg-[#FDF8EE]">
+      <section className="hidden lg:grid lg:grid-cols-[57%_43%] h-dvh w-full overflow-hidden bg-[#FDF8EE]">
         <HeroPanel
           t={t}
           language={language}
@@ -137,8 +138,8 @@ export const App: React.FC = () => {
           layout="desktop"
         />
 
-        <div className="relative h-full min-h-0 flex flex-col justify-between bg-[#FDF8EE] px-10 xl:px-14 py-5 xl:py-7 overflow-y-auto">
-          <div className="flex justify-end shrink-0">
+        <ParchmentFrame>
+          <div className="flex justify-end shrink-0 pt-1">
             <LanguageToggle
               language={language}
               onChange={setLanguage}
@@ -146,16 +147,14 @@ export const App: React.FC = () => {
             />
           </div>
 
-          <div className="my-auto mx-auto w-full max-w-[400px] py-2">
+          <div className="my-auto mx-auto w-full max-w-[395px] py-2">
             <SignInForm t={t} variant="light" />
           </div>
 
-          <div className="text-center text-xs text-[#8A7B6D] shrink-0 pt-2">
-            <span>{t.parishBadgeTitle}</span>
-            <span className="mx-2 text-[#E5B53B]">•</span>
-            <span>{t.parishBadgeSubtitle}</span>
+          <div className="text-center text-xs text-[#8A7B6D] shrink-0 pb-1">
+            {t.footerParishLine}
           </div>
-        </div>
+        </ParchmentFrame>
       </section>
     </main>
   );
