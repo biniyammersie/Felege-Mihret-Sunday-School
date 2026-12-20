@@ -1,83 +1,4 @@
-export type Language = 'en' | 'am';
-
-export interface MottoItem {
-  id: 'faith' | 'learning' | 'service';
-  label: string;
-  description: string;
-}
-
-export interface GuestTopic {
-  id: string;
-  title: string;
-  subtitle: string;
-  badge: string;
-}
-
-export interface TranslationContent {
-  brandName: string;
-  brandAmharic: string;
-  heroSubtitle: string;
-  parishBadgeTitle: string;
-  parishBadgeSubtitle: string;
-  mottoItems: MottoItem[];
-  mottoJoined: string;
-  welcomeTitle: string;
-  welcomeSubtitle: string;
-  identifierLabel: string;
-  identifierPlaceholder: string;
-  passwordLabel: string;
-  passwordPlaceholder: string;
-  showPassword: string;
-  hidePassword: string;
-  capsLockOn: string;
-  rememberMe: string;
-  demoFillLabel: string;
-  signInButton: string;
-  signingInButton: string;
-  freeAccessButton: string;
-  forgotPasswordLink: string;
-  studentIdDetected: string;
-  emailDetected: string;
-  errors: {
-    identifierRequired: string;
-    identifierInvalid: string;
-    passwordRequired: string;
-    passwordShort: string;
-  };
-  forgotView: {
-    title: string;
-    subtitle: string;
-    inputLabel: string;
-    inputPlaceholder: string;
-    sendButton: string;
-    sendingButton: string;
-    sentTitle: string;
-    sentDescription: string;
-    secretariatNote: string;
-    backToSignIn: string;
-  };
-  freeAccessView: {
-    title: string;
-    subtitle: string;
-    enterGuestButton: string;
-    backToSignIn: string;
-    topics: GuestTopic[];
-  };
-  successView: {
-    studentBadge: string;
-    guestBadge: string;
-    studentTitle: string;
-    guestTitle: string;
-    studentSubtitle: string;
-    guestSubtitle: string;
-    studentMeta: string;
-    guestMeta: string;
-    scopeNote: string;
-    signOutButton: string;
-  };
-}
-
-export const translations: Record<Language, TranslationContent> = {
+export const translations = {
   en: {
     brandName: 'Felege Mihret',
     brandAmharic: 'ፈለገ ምሕረት ሰንበት ትምህርት ቤት',
@@ -85,6 +6,7 @@ export const translations: Record<Language, TranslationContent> = {
       'Sunday School of St. Michael Church, Woldiya. Learn, sing and serve together.',
     parishBadgeTitle: 'St. Michael Church · Woldiya',
     parishBadgeSubtitle: 'Serving the Sunday School since 1979 E.C.',
+    footerParishLine: 'Felege Mihret Sunday School • Woldiya, Ethiopia',
     mottoItems: [
       {
         id: 'faith',
@@ -197,6 +119,7 @@ export const translations: Record<Language, TranslationContent> = {
       'የወልድያ ቅዱስ ሚካኤል ቤተ ክርስቲያን ሰንበት ትምህርት ቤት። በአንድነት እንማር፣ እንዘምር፣ እናገልግል።',
     parishBadgeTitle: 'ቅዱስ ሚካኤል ቤ/ክ · ወልድያ',
     parishBadgeSubtitle: 'ከ1979 ዓ.ም ጀምሮ በአገልግሎት ላይ',
+    footerParishLine: 'ፈለገ ምሕረት ሰንበት ትምህርት ቤት • ወልድያ፣ ኢትዮጵያ',
     mottoItems: [
       {
         id: 'faith',
