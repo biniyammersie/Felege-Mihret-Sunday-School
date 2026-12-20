@@ -1,0 +1,163 @@
+.fadeSlide {
+  animation: formFadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shake {
+  animation: formShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.mobileGlassCard {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mobileInput {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0.75rem !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 0.95rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.mobileInput::placeholder {
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+.mobileInput:focus {
+  border-color: #e5b53b !important;
+  box-shadow: 0 0 0 3px rgba(229, 181, 59, 0.32) !important;
+}
+
+.mobileInputError {
+  border-color: #f87171 !important;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.28) !important;
+}
+
+.lightInput {
+  background-color: #ffffff !important;
+  border: 1px solid #e2d8c8 !important;
+  color: #3d050f !important;
+  border-radius: 0.75rem !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 0.95rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.lightInput::placeholder {
+  color: #8e8278 !important;
+}
+
+.lightInput:hover {
+  border-color: #cbbba3 !important;
+}
+
+.lightInput:focus {
+  border-color: #580917 !important;
+  box-shadow: 0 0 0 3px rgba(229, 181, 59, 0.28) !important;
+}
+
+.lightInputError {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2) !important;
+}
+
+.splitPill {
+  border: 2px solid #e5b53b;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+}
+
+.splitSignIn {
+  background: linear-gradient(180deg, #f5cf63 0%, #e5b53b 52%, #c9941f 100%);
+  color: #28030a;
+  border: 0;
+  transition: filter 0.18s ease;
+}
+
+.splitSignIn:hover {
+  filter: brightness(1.06);
+}
+
+.splitFreeAccess {
+  background-color: #4d0714;
+  color: #ffffff;
+  border: 0;
+  border-left: 1px solid rgba(229, 181, 59, 0.72);
+  transition: background-color 0.18s ease;
+}
+
+.splitFreeAccess:hover {
+  background-color: #620b1b;
+}
+
+.goldPrimaryBtn {
+  background-color: #e5b53b !important;
+  border-color: #e5b53b !important;
+  color: #3b060f !important;
+  font-weight: 600 !important;
+  border-radius: 0.75rem !important;
+  padding: 0.85rem 1.25rem !important;
+  transition: background-color 0.18s ease, transform 0.15s ease !important;
+}
+
+.goldPrimaryBtn:hover {
+  background-color: #d9a62a !important;
+  border-color: #d9a62a !important;
+}
+
+.goldPrimaryBtn:active {
+  transform: scale(0.99);
+}
+
+.maroonOutlineBtn {
+  background-color: #ffffff !important;
+  border: 1.5px solid #580917 !important;
+  color: #580917 !important;
+  font-weight: 600 !important;
+  border-radius: 0.75rem !important;
+  padding: 0.85rem 1.25rem !important;
+  transition: background-color 0.18s ease, transform 0.15s ease !important;
+}
+
+.maroonOutlineBtn:hover {
+  background-color: rgba(88, 9, 23, 0.05) !important;
+}
+
+@keyframes formShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes formFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
