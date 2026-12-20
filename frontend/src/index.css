@@ -1,0 +1,35 @@
+@layer theme, base, bootstrap, components, utilities;
+
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+@import "tailwindcss";
+
+@theme {
+  --color-maroon-950: #3d050f;
+  --color-maroon-900: #580917;
+  --color-maroon-800: #6d0f20;
+  --color-maroon-700: #83182b;
+  --color-cream-50: #fdf8ee;
+  --color-cream-100: #f6eedb;
+  --color-cream-200: #eadec4;
+  --color-gold-300: #f6d57a;
+  --color-gold-400: #efc148;
+  --color-gold-500: #e5b53b;
+  --color-gold-600: #c8941f;
+
+  --font-serif: "Playfair Display", "Noto Serif Ethiopic", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #fdf8ee;
+    color: #4b0d18;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: rgba(229, 181, 59, 0.3);
+    color: #4b0d18;
+  }
+}
