@@ -1,0 +1,43 @@
+.sidebar {
+  background: linear-gradient(180deg, #5c0a18 0%, #4b0713 100%);
+  color: #ffffff;
+  border-right: 1px solid rgba(229, 181, 59, 0.16);
+}
+
+.studentCard {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gradePill {
+  background-color: rgba(229, 181, 59, 0.16);
+  border: 1px solid rgba(229, 181, 59, 0.45);
+  color: #f6d57a;
+}
+
+.navBtn {
+  border: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.navBtnActive {
+  background-color: #e5b53b;
+  color: #3d050f;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.navBtnIdle {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.navBtnIdle:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.drawerBackdrop {
+  background-color: rgba(24, 4, 9, 0.56);
+  backdrop-filter: blur(4px);
+}
