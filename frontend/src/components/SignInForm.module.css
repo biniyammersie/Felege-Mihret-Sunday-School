@@ -20,8 +20,8 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 0.75rem !important;
-  padding: 0.85rem 1rem !important;
-  font-size: 0.95rem !important;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.92rem !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
@@ -44,7 +44,7 @@
   border: 1px solid #e2d8c8 !important;
   color: #3d050f !important;
   border-radius: 0.75rem !important;
-  padding: 0.85rem 1rem !important;
+  padding: 0.74rem 1rem !important;
   font-size: 0.95rem !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
@@ -105,7 +105,7 @@
   color: #3b060f !important;
   font-weight: 600 !important;
   border-radius: 0.75rem !important;
-  padding: 0.85rem 1.25rem !important;
+  padding: 0.74rem 1.25rem !important;
   transition: background-color 0.18s ease, transform 0.15s ease !important;
 }
 
@@ -124,7 +124,7 @@
   color: #580917 !important;
   font-weight: 600 !important;
   border-radius: 0.75rem !important;
-  padding: 0.85rem 1.25rem !important;
+  padding: 0.74rem 1.25rem !important;
   transition: background-color 0.18s ease, transform 0.15s ease !important;
 }
 

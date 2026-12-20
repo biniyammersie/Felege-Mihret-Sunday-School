@@ -150,7 +150,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
     <aside
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-full w-full overflow-hidden flex flex-col justify-between p-10 xl:p-14 text-white select-none"
+      className="relative h-full w-full overflow-hidden flex flex-col justify-between p-8 xl:p-12 text-white select-none"
     >
       <div
         className="absolute -inset-4 transition-transform duration-300 ease-out"

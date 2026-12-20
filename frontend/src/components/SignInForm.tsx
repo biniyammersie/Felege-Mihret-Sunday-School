@@ -140,8 +140,8 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
   };
 
   const labelClass = isMobile
-    ? 'form-label flex items-center gap-2 text-sm font-semibold text-white mb-2'
-    : 'form-label block text-sm font-semibold text-[#580917] mb-2';
+    ? 'form-label flex items-center gap-2 text-[13px] font-semibold text-white mb-1.5'
+    : 'form-label block text-sm font-semibold text-[#580917] mb-1.5';
 
   const getInputClass = (hasError?: boolean) =>
     isMobile
@@ -488,18 +488,18 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
       className={`${styles.fadeSlide} ${shakeForm ? styles.shake : ''}`}
     >
       {!isMobile && (
-        <div className="mb-7">
-          <h2 className="font-serif text-[2rem] sm:text-[2.15rem] font-bold text-[#580917] tracking-tight leading-tight mb-0">
+        <div className="mb-5">
+          <h2 className="font-serif text-[1.95rem] sm:text-[2.1rem] font-bold text-[#580917] tracking-tight leading-tight mb-0">
             {t.welcomeTitle}
           </h2>
-          <p className="mt-1.5 mb-0 text-[15px] text-[#6E6259]">
+          <p className="mt-1 mb-0 text-[15px] text-[#6E6259]">
             {t.welcomeSubtitle}
           </p>
         </div>
       )}
 
       {/* Email or Student ID */}
-      <div className="mb-4">
+      <div className={isMobile ? 'mb-3' : 'mb-3.5'}>
         <div className="flex items-center justify-between gap-2">
           <label htmlFor={`identifier-${variant}`} className={labelClass}>
             {isMobile && <Mail className="w-4 h-4 text-[#E5B53B] shrink-0" />}
@@ -572,7 +572,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
       </div>
 
       {/* Password */}
-      <div className="mb-3.5">
+      <div className="mb-3">
         <div className="flex items-center justify-between gap-2">
           <label htmlFor={`password-${variant}`} className={labelClass}>
             {isMobile && <Lock className="w-4 h-4 text-[#E5B53B] shrink-0" />}
@@ -642,7 +642,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
       </div>
 
       {/* Bootstrap form-check + Quick Demo Fill */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div className={`flex flex-wrap items-center justify-between gap-2 ${isMobile ? 'mb-3.5' : 'mb-4'}`}>
         <div className="form-check m-0 flex items-center gap-2">
           <input
             id={`remember-${variant}`}
@@ -681,7 +681,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`${styles.splitSignIn} flex items-center justify-center gap-2 py-3.5 px-3 font-semibold text-[15px] cursor-pointer disabled:opacity-75`}
+            className={`${styles.splitSignIn} flex items-center justify-center gap-2 py-3 px-3 font-semibold text-[15px] cursor-pointer disabled:opacity-75`}
           >
             {isSubmitting ? (
               <span
@@ -698,7 +698,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
           <button
             type="button"
             onClick={() => setView('free-access')}
-            className={`${styles.splitFreeAccess} flex items-center justify-center gap-2 py-3.5 px-3 font-semibold text-[15px] cursor-pointer`}
+            className={`${styles.splitFreeAccess} flex items-center justify-center gap-2 py-3 px-3 font-semibold text-[15px] cursor-pointer`}
           >
             <UserRound className="w-4 h-4 stroke-[2.2]" />
             <span>{t.freeAccessButton}</span>
@@ -732,7 +732,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ t, variant }) => {
       )}
 
       {/* Forgot Password Link */}
-      <div className="mt-5 text-center">
+      <div className={`${isMobile ? 'mt-3' : 'mt-4'} text-center`}>
         <button
           type="button"
           onClick={() => setView('forgot')}

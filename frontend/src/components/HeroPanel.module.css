@@ -1,5 +1,5 @@
 .tabletHeader {
-  min-height: 268px;
+  min-height: clamp(195px, 27dvh, 245px);
   border: 1px solid rgba(223, 201, 164, 0.72);
   box-shadow: 0 22px 46px rgba(75, 13, 24, 0.14);
 }
