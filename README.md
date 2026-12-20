@@ -4,7 +4,7 @@ Web platform for **Felege Mihret Sunday School** (*ፈለገ ምሕረት ሰን
 
 ## Structure
 
-- `frontend/` — React + TypeScript + Vite frontend built with **Bootstrap**, **Tailwind CSS**, and **CSS Modules**.
+- `frontend/` — React + Vite frontend built with **Bootstrap**, **Tailwind CSS**, and **CSS Modules**.
 
 ## Quick Start
 
