@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Home,
   MapPin,
-  Megaphone,
   Menu,
   Music,
   Search,
@@ -192,13 +191,13 @@ export const HomeDashboard = ({
       />
 
       {/* =========================================================
-          1. DESKTOP & TABLET WORKSPACE (>= 768px)
+          1. DESKTOP & TABLET WORKSPACE (>= 768px) — Scrollable
          ========================================================= */}
       <div className="hidden md:flex flex-1 min-w-0 h-full flex-col px-5 lg:px-7 py-4 overflow-y-auto">
         {activeSection === 'home' ? (
           <>
             {/* Home Top Header */}
-            <header className="flex flex-wrap items-center justify-between gap-3 shrink-0 mb-3">
+            <header className="flex flex-wrap items-center justify-between gap-3 shrink-0 mb-3.5">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
@@ -293,10 +292,10 @@ export const HomeDashboard = ({
             </header>
 
             {/* Home Main Content Stack */}
-            <div className="flex-1 min-h-0 flex flex-col justify-between gap-3">
-              {/* Hero Banner */}
+            <div className="flex flex-col gap-3.5 pb-4">
+              {/* Larger Top Hero Banner (Felege Mihret Sunday School) */}
               <div
-                className={`relative rounded-2xl overflow-hidden min-h-[126px] xl:min-h-[146px] flex items-center px-6 py-4 text-white shrink-0 ${styles.heroBanner}`}
+                className={`relative rounded-2xl overflow-hidden min-h-[175px] xl:min-h-[210px] flex items-center px-7 py-6 text-white shrink-0 ${styles.heroBanner}`}
               >
                 <img
                   src={churchHeroImg}
@@ -306,29 +305,31 @@ export const HomeDashboard = ({
                 <div
                   className={`position-absolute top-0 start-0 w-100 h-100 ${styles.heroDesktopScrim}`}
                 />
-                <div className="relative z-10 max-w-lg">
-                  <h2 className="font-serif text-2xl xl:text-[1.85rem] font-bold text-[#F3C859] leading-tight mb-1">
+                <div className="relative z-10 max-w-xl">
+                  <h2 className="font-serif text-3xl xl:text-[2.35rem] font-bold text-[#F3C859] leading-tight mb-1.5">
                     {t.hero.title}
                   </h2>
-                  <p className="text-sm font-medium text-white/95 mb-0.5">
+                  <p className="text-base font-medium text-white/95 mb-1">
                     {t.hero.subtitle}
                   </p>
-                  <p className="text-xs text-white/75 mb-2">{t.hero.since}</p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-black/45 border border-[#E5B53B]/45 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#F6D57A]">
-                    <MapPin className="w-3 h-3" />
+                  <p className="text-xs sm:text-sm text-white/80 mb-3">
+                    {t.hero.since}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 border border-[#E5B53B]/45 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#F6D57A]">
+                    <MapPin className="w-3.5 h-3.5" />
                     {t.hero.badge}
                   </span>
                 </div>
               </div>
 
-              {/* 3-Column Highlight Row */}
+              {/* 3-Column Highlight Row (Slimmer Bible Quote + Next Class + Exam) */}
               <div className="grid grid-cols-12 gap-3 shrink-0">
                 <div className="col-span-12 lg:col-span-6 flex">
                   <BibleQuote theme={theme} />
                 </div>
 
                 <div
-                  className={`col-span-6 lg:col-span-3 rounded-2xl p-4 flex flex-col justify-between ${
+                  className={`col-span-6 lg:col-span-3 rounded-2xl p-3.5 flex flex-col justify-between ${
                     isDark ? styles.nextClassCardDark : styles.nextClassCard
                   }`}
                 >
@@ -346,10 +347,10 @@ export const HomeDashboard = ({
                       }`}
                     />
                   </div>
-                  <div className="my-1.5">
-                    <p className="text-lg font-bold mb-0">{t.nextClass.time}</p>
+                  <div className="my-1">
+                    <p className="text-base xl:text-lg font-bold mb-0">{t.nextClass.time}</p>
                     <p
-                      className={`text-xs mb-0 ${
+                      className={`text-[11px] mb-0 ${
                         isDark ? 'text-[#DFC9A4]' : 'text-[#7B6542]'
                       }`}
                     >
@@ -368,7 +369,7 @@ export const HomeDashboard = ({
                 </div>
 
                 <div
-                  className={`col-span-6 lg:col-span-3 rounded-2xl p-4 flex flex-col justify-between ${
+                  className={`col-span-6 lg:col-span-3 rounded-2xl p-3.5 flex flex-col justify-between ${
                     isDark ? styles.examCardDark : styles.examCard
                   }`}
                 >
@@ -379,10 +380,10 @@ export const HomeDashboard = ({
                   >
                     {t.exam.eyebrow}
                   </span>
-                  <div className="my-1.5">
-                    <p className="text-lg font-bold mb-0">{t.exam.title}</p>
+                  <div className="my-1">
+                    <p className="text-base xl:text-lg font-bold mb-0">{t.exam.title}</p>
                     <p
-                      className={`text-xs mb-0 ${
+                      className={`text-[11px] mb-0 ${
                         isDark ? 'text-emerald-200/80' : 'text-[#426E55]'
                       }`}
                     >
@@ -430,7 +431,7 @@ export const HomeDashboard = ({
                       key={cat.id}
                       type="button"
                       onClick={() => setActiveSection(cat.id)}
-                      className={`group rounded-2xl p-3 text-left flex items-center gap-3 cursor-pointer ${
+                      className={`group rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer ${
                         isDark ? styles.categoryCardDark : styles.categoryCard
                       }`}
                     >
@@ -458,25 +459,6 @@ export const HomeDashboard = ({
                   ))}
                 </div>
               )}
-
-              {/* Announcement Footer Bar */}
-              <button
-                type="button"
-                onClick={() => setActiveSection('events')}
-                className={`w-full rounded-xl px-4 py-2.5 text-left flex items-center gap-2.5 cursor-pointer shrink-0 ${
-                  isDark ? styles.announcementBarDark : styles.announcementBar
-                }`}
-              >
-                <Megaphone
-                  className={`w-4 h-4 shrink-0 ${
-                    isDark ? 'text-[#F6D57A]' : 'text-[#B43326]'
-                  }`}
-                />
-                <p className="text-xs mb-0 truncate">
-                  <strong className="font-bold">{t.announcement.label}</strong>{' '}
-                  <span>{t.announcement.text}</span>
-                </p>
-              </button>
             </div>
           </>
         ) : (
@@ -554,7 +536,7 @@ export const HomeDashboard = ({
         }`}
       >
         {activeSection === 'home' ? (
-          <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-3 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-4 space-y-3">
             {/* Mobile Home Header */}
             <header className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -668,9 +650,9 @@ export const HomeDashboard = ({
               </div>
             )}
 
-            {/* Mobile Hero Card */}
+            {/* Larger Mobile Top Hero Card */}
             <div
-              className={`relative rounded-2xl overflow-hidden h-[134px] flex items-end p-3.5 text-white ${styles.heroBanner}`}
+              className={`relative rounded-2xl overflow-hidden h-[175px] flex items-end p-4 text-white ${styles.heroBanner}`}
             >
               <img
                 src={churchHeroImg}
@@ -681,20 +663,20 @@ export const HomeDashboard = ({
                 className={`position-absolute top-0 start-0 w-100 h-100 ${styles.heroMobileScrim}`}
               />
               <div className="relative z-10 w-full">
-                <span className="inline-block rounded-full bg-black/50 px-2.5 py-0.5 text-[9px] font-semibold tracking-wider text-white/95 mb-1">
+                <span className="inline-block rounded-full bg-black/50 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wider text-white/95 mb-1.5">
                   {t.hero.badge}
                 </span>
-                <h2 className="font-serif text-[1.15rem] font-bold text-white leading-tight mb-0.5">
+                <h2 className="font-serif text-[1.35rem] font-bold text-white leading-tight mb-1">
                   {t.hero.title}
                 </h2>
-                <p className="text-[11px] text-white/85 mb-0 flex items-center gap-1">
-                  <Church className="w-3 h-3 text-[#E5B53B]" />
+                <p className="text-xs text-white/90 mb-0 flex items-center gap-1.5">
+                  <Church className="w-3.5 h-3.5 text-[#E5B53B]" />
                   <span>{t.hero.subtitle}</span>
                 </p>
               </div>
             </div>
 
-            {/* Mobile Bible Quote of the Moment */}
+            {/* Mobile Slim Bible Quote of the Moment */}
             <BibleQuote compact theme={theme} />
 
             {/* Mobile 2-Column Info Cards */}

@@ -2,7 +2,7 @@
   background: linear-gradient(135deg, #4b0713 0%, #5e0a19 58%, #3b040e 100%);
   color: #ffffff;
   border: 1px solid rgba(229, 181, 59, 0.36);
-  box-shadow: 0 12px 28px rgba(75, 13, 24, 0.18);
+  box-shadow: 0 10px 24px rgba(75, 13, 24, 0.16);
   position: relative;
   overflow: hidden;
 }
@@ -10,7 +10,7 @@
 .bibleCardDark {
   background: linear-gradient(135deg, #2b0610 0%, #3d0917 60%, #1d040a 100%);
   border: 1px solid rgba(229, 181, 59, 0.45);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
 }
 
 .topicBadge {
@@ -19,22 +19,27 @@
   color: #f6d57a;
 }
 
+.refBadge {
+  color: #f6d57a;
+  font-weight: 700;
+}
+
 .englishVerse {
   font-family: Georgia, 'Playfair Display', serif;
   color: #ffffff;
-  line-height: 1.42;
+  line-height: 1.32;
 }
 
 .verseDivider {
-  width: 56px;
-  height: 2px;
+  width: 44px;
+  height: 1.5px;
   background: linear-gradient(90deg, transparent, #e5b53b, transparent);
 }
 
 .amharicVerse {
   font-family: 'Noto Sans Ethiopic', sans-serif;
   color: #f6dda0;
-  line-height: 1.55;
+  line-height: 1.4;
 }
 
 .nextVerseBtn {
@@ -57,8 +62,8 @@
 
 .statusDot {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 9999px;
   background-color: #65d69a;
   box-shadow: 0 0 6px rgba(101, 214, 154, 0.8);
