@@ -31,9 +31,9 @@ export const App = () => {
   const [mobileSealInfoOpen, setMobileSealInfoOpen] = useState(false);
   const [page, setPage] = useState(getInitialPage);
   const [session, setSession] = useState({
-    mode: 'student',
-    userId: 'FM-0248',
-    name: 'Selam',
+    mode: 'guest',
+    userId: 'GUEST',
+    name: 'Guest',
   });
 
   useEffect(() => {

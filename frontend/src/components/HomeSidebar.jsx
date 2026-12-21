@@ -19,7 +19,6 @@ import {
   X,
 } from 'lucide-react';
 import { EthiopianCrossIcon } from './EthiopianCrossIcon';
-import felegeSealImg from '../assets/felege-seal.webp';
 import styles from './HomeSidebar.module.css';
 
 const navIconMap = {
@@ -52,7 +51,7 @@ export const HomeSidebar = ({
 }) => {
   const isGuest = session?.mode === 'guest';
   const displayName = isGuest ? t.guestName : session?.name || t.studentName;
-  const studentId = session?.userId || 'FM-0248';
+  const studentId = session?.userId;
   const isDark = theme === 'dark';
 
   const renderSidebarBody = (isDrawer) => {
@@ -121,55 +120,53 @@ export const HomeSidebar = ({
               <button
                 type="button"
                 onClick={() => onSelectSection('profile')}
-                title={`${displayName} (${studentId})`}
+                title={`${displayName} (${studentId || ''})`}
                 className="bg-transparent border-0 p-0 cursor-pointer"
               >
-                <img
-                  src={felegeSealImg}
-                  alt={displayName}
-                  className="w-10 h-10 rounded-full object-cover ring-2 ring-[#E5B53B]/80 bg-[#2C040B]"
-                />
+                <span
+                  aria-label={`${displayName} profile`}
+                  className="w-10 h-10 rounded-full ring-2 ring-[#E5B53B]/80 bg-[#2C040B] text-[#F6D57A] flex items-center justify-center text-xs font-bold"
+                >
+                  BM
+                </span>
               </button>
             </div>
           ) : (
-            <div className={`rounded-2xl p-3 mb-3.5 shrink-0 ${styles.studentCard}`}>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <img
-                    src={felegeSealImg}
-                    alt={displayName}
-                    className="w-9 h-9 rounded-full object-cover ring-2 ring-[#E5B53B]/75 shrink-0 bg-[#2C040B]"
-                  />
+            <div className={`relative rounded-2xl p-3 mb-3.5 shrink-0 ${styles.studentCard}`}>
+              <div className="flex flex-col items-center gap-2 text-center">
+                <div className="flex flex-col items-center gap-2 min-w-0">
+                  <span
+                    aria-label={`${displayName} profile`}
+                    className="w-9 h-9 rounded-full ring-2 ring-[#E5B53B]/75 shrink-0 bg-[#2C040B] text-[#F6D57A] flex items-center justify-center text-[11px] font-bold"
+                  >
+                    BM
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-white leading-tight mb-0 truncate">
+                    <p className="text-sm font-bold text-white leading-tight mb-0">
                       {displayName}
                     </p>
-                    <p className="text-[11px] text-white/75 leading-tight mb-0 truncate">
-                      {t.studentGreetingAm}
+                    <p className="text-[11px] text-white/75 leading-tight mb-0 mt-1">
+                      {isGuest ? t.guestBadge : `${t.studentIdLabel} ${studentId}`}
                     </p>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={onOpenNotifications}
-                  aria-label={t.notificationsTitle}
-                  className="relative bg-transparent border-0 p-1 text-white/85 hover:text-[#F6D57A] cursor-pointer shrink-0"
-                >
-                  <Bell className="w-4 h-4" />
-                  {unreadCount > 0 && (
-                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-[#E5B53B] text-[#3D050F] text-[9px] font-bold px-1.5 py-0.5">
-                      {unreadCount}
-                    </span>
-                  )}
-                </button>
               </div>
 
-              <div className="mt-2.5 text-[11px] text-white/80">
-                {isGuest ? t.guestBadge : `${t.studentIdLabel} ${studentId}`}
-              </div>
+              <button
+                type="button"
+                onClick={onOpenNotifications}
+                aria-label={t.notificationsTitle}
+                className="absolute top-3 right-3 bg-transparent border-0 p-1 text-white/85 hover:text-[#F6D57A] cursor-pointer shrink-0"
+              >
+                <Bell className="w-4 h-4" />
+                {unreadCount > 0 && (
+                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-[#E5B53B] text-[#3D050F] text-[9px] font-bold px-1.5 py-0.5">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
 
-              <div className="mt-1.5">
+              <div className="mt-2">
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${styles.gradePill}`}
                 >

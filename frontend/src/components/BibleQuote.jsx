@@ -11,7 +11,6 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
   const [currentIndex, setCurrentIndex] = useState(() =>
     Math.floor(Math.random() * bibleReferences.length)
   );
-
   const recentIndicesRef = useRef([]);
   const indexRef = useRef(currentIndex);
   indexRef.current = currentIndex;
@@ -69,21 +68,17 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
     };
   }, [currentIndex, fetchQuote, pickNextIndex]);
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => pickNextIndex(prev));
-  };
-
   const isDark = theme === 'dark';
 
   return (
     <section
       aria-label="Bible Quote of the Moment"
       className={`w-full rounded-2xl flex flex-col justify-between ${
-        compact ? 'px-3 py-2' : 'px-4 py-2.5'
+        compact ? 'px-3 py-2.5' : 'px-4 py-3'
       } ${styles.bibleCard} ${isDark ? styles.bibleCardDark : ''}`}
     >
       {/* Slim Header Row */}
-      <div className="flex items-center justify-between gap-2 mb-1">
+      <div className="flex items-center justify-between gap-2 mb-1.5">
         <div className="flex items-center gap-1.5 min-w-0">
           <span
             className="text-xs text-[#E5B53B] leading-none shrink-0"
@@ -110,10 +105,10 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
         )}
       </div>
 
-      {/* Slim Verse Body (Side-by-Side on Desktop/Tablet for lower height) */}
+      {/* Slim Verse Body (No footer controls bar) */}
       <div className="my-auto py-0.5">
         {loading && (
-          <div className="flex items-center gap-2 py-1.5 text-xs text-[#F6DDA0]">
+          <div className="flex items-center gap-2 py-2 text-xs text-[#F6DDA0]">
             <span
               className="spinner-border spinner-border-sm text-warning"
               role="status"
@@ -140,14 +135,10 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
         {!loading && !error && quote && (
           <div
             title={`${quote.english}\n${quote.amharic}`}
-            className={
-              compact
-                ? 'space-y-1'
-                : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center'
-            }
+            className="space-y-2"
           >
             <p
-              className={`mb-0 line-clamp-2 ${
+              className={`mb-0 ${
                 compact ? 'text-[11px]' : 'text-[12px]'
               } ${styles.englishVerse}`}
             >
@@ -155,33 +146,16 @@ export const BibleQuote = ({ compact = false, theme = 'light' }) => {
             </p>
 
             <p
-              className={`mb-0 line-clamp-2 ${
+              className={`mb-0 ${
                 compact
                   ? 'text-[10.5px] pt-1 border-t border-white/12'
-                  : 'text-[11.5px] sm:border-l sm:border-[#E5B53B]/35 sm:pl-2.5'
+                  : 'text-[11.5px] border-t border-white/12 pt-1.5'
               } ${styles.amharicVerse}`}
             >
               &ldquo;{quote.amharic}&rdquo;
             </p>
           </div>
         )}
-      </div>
-
-      {/* Slim Footer */}
-      <div className="mt-1.5 pt-1 border-t border-white/12 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={handleNext}
-          disabled={loading}
-          className={`btn btn-sm px-3 py-0.5 text-[11px] ${styles.nextVerseBtn}`}
-        >
-          Next Verse →
-        </button>
-
-        <span className="inline-flex items-center gap-1.5 text-[10px] text-white/75">
-          <span className={styles.statusDot} />
-          <span>Auto · 10s</span>
-        </span>
       </div>
     </section>
   );

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import churchHeroImg from '../assets/church-hero.webp';
 import { galleryData } from '../data/pagesData';
+import { getFeaturedAlbumId, setFeaturedAlbumId } from '../services/featuredAlbumService';
 import styles from './PagesShared.module.css';
 
 export const GalleryPage = () => {
@@ -24,6 +25,7 @@ export const GalleryPage = () => {
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [favorites, setFavorites] = useState(['p1']);
   const [toast, setToast] = useState('');
+  const [featuredAlbumId, setFeaturedAlbumIdState] = useState(getFeaturedAlbumId);
 
   const filteredAlbums = useMemo(() => {
     if (selectedCategory === 'All Albums') return galleryData.albums;
@@ -344,6 +346,22 @@ export const GalleryPage = () => {
               <span className="text-xs font-semibold text-[#8C6108]">
                 Explore Album →
               </span>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setFeaturedAlbumId(album.id);
+                  setFeaturedAlbumIdState(album.id);
+                  showToast(`${album.title} selected for the home image button`);
+                }}
+                className={`btn btn-sm rounded-pill px-2.5 py-1 text-[10px] ms-2 ${
+                  featuredAlbumId === album.id
+                    ? styles.maroonBtn
+                    : styles.maroonOutlineBtn
+                }`}
+              >
+                {featuredAlbumId === album.id ? 'Shown on Home' : 'Use on Home'}
+              </button>
             </div>
           </div>
         ))}

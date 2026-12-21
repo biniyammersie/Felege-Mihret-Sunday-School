@@ -107,8 +107,8 @@ export const SignInForm = ({ t, variant, onAuthSuccess }) => {
       if (onAuthSuccess) {
         onAuthSuccess({
           mode: 'student',
-          userId: identifier.trim().toUpperCase(),
-          name: 'Selam',
+          userId: '0160',
+          name: 'Biniyam Mersie',
         });
         return;
       }

@@ -42,6 +42,25 @@
   box-shadow: 0 10px 24px rgba(75, 13, 24, 0.08);
 }
 
+.coursePageBackground {
+  background-image: linear-gradient(rgba(253, 248, 238, 0.76), rgba(253, 248, 238, 0.76)), url('../assets/image.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.courseSectionTitle {
+  color: #580917;
+}
+
+.gradeName {
+  color: #4b0d18;
+}
+
+.gradeDetail {
+  color: #7a6c5e;
+}
+
 .highlightedCard {
   border: 1.5px solid #e5b53b;
   background-color: #fffdf7;
@@ -122,6 +141,22 @@
   background-color: #230c13;
   border-color: rgba(229, 181, 59, 0.25);
   color: #f6ece0;
+}
+
+:global([data-theme="dark"]) .coursePageBackground {
+  background-image: none;
+  background-color: #14060a;
+  color: #f6ece0;
+}
+
+:global([data-theme="dark"]) .courseSectionTitle,
+:global([data-theme="dark"]) .gradeName {
+  color: #f6d57a;
+}
+
+:global([data-theme="dark"]) .gradeDetail,
+:global([data-theme="dark"]) .gradeStatus {
+  color: #d8c7b7;
 }
 
 :global([data-theme="dark"]) .highlightedCard {

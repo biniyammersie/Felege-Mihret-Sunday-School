@@ -2,11 +2,8 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Bell,
-  Calendar,
   CalendarDays,
-  ChevronRight,
   Church,
-  GraduationCap,
   Home,
   MapPin,
   Menu,
@@ -51,6 +48,16 @@ export const HomeDashboard = ({
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(2);
+  const [scheduleDay, setScheduleDay] = useState(null);
+  const weeklySchedule = [
+    ['Monday', 'Bible learning'],
+    ['Tuesday', 'Song time'],
+    ['Wednesday', 'Volunteer day'],
+    ['Thursday', 'Prayer time'],
+    ['Friday', 'Fasting & prayer'],
+    ['Saturday', 'Choir practice'],
+    ['Sunday', 'Worship service'],
+  ];
 
   const filteredCategories = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -108,7 +115,7 @@ export const HomeDashboard = ({
   const renderNotificationsPopover = () =>
     notificationsOpen && (
       <div
-        className={`position-absolute end-0 mt-2 w-72 rounded-2xl shadow-xl p-3 z-40 ${
+        className={`position-absolute top-full end-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl shadow-xl p-3 z-40 ${
           isDark ? styles.popoverSurfaceDark : styles.popoverSurface
         }`}
       >
@@ -173,6 +180,7 @@ export const HomeDashboard = ({
       className={`h-dvh w-full overflow-hidden flex ${styles.workspace} ${
         isDark ? styles.workspaceDark : ''
       }`}
+      style={activeSection === 'mezmur' ? { backgroundColor: '#F6E8E9' } : undefined}
     >
       {/* Desktop Collapsible Sidebar & Mobile/Tablet Slide-Over Drawer */}
       <HomeSidebar
@@ -322,86 +330,43 @@ export const HomeDashboard = ({
                 </div>
               </div>
 
-              {/* 3-Column Highlight Row (Slimmer Bible Quote + Next Class + Exam) */}
+              {/* Bible quote and featured gallery image */}
               <div className="grid grid-cols-12 gap-3 shrink-0">
                 <div className="col-span-12 lg:col-span-6 flex">
                   <BibleQuote theme={theme} />
                 </div>
 
-                <div
-                  className={`col-span-6 lg:col-span-3 rounded-2xl p-3.5 flex flex-col justify-between ${
-                    isDark ? styles.nextClassCardDark : styles.nextClassCard
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-[10px] font-bold tracking-[0.12em] uppercase ${
-                        isDark ? 'text-[#F6D57A]' : 'text-[#8E6A1C]'
-                      }`}
-                    >
-                      {t.nextClass.eyebrow}
-                    </span>
-                    <Calendar
-                      className={`w-4 h-4 ${
-                        isDark ? 'text-[#F6D57A]' : 'text-[#9B7218]'
-                      }`}
-                    />
-                  </div>
-                  <div className="my-1">
-                    <p className="text-base xl:text-lg font-bold mb-0">{t.nextClass.time}</p>
-                    <p
-                      className={`text-[11px] mb-0 ${
-                        isDark ? 'text-[#DFC9A4]' : 'text-[#7B6542]'
-                      }`}
-                    >
-                      {t.nextClass.location}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSection('events')}
-                    className={`btn btn-link p-0 text-start text-xs font-semibold text-decoration-none ${
-                      isDark ? 'text-[#F6D57A]' : 'text-[#8C6108]'
+                <div className="col-span-12 lg:col-span-6 flex">
+                  <div
+                    className={`w-full h-full min-h-[112px] rounded-2xl border p-4 text-left text-white ${
+                      isDark ? styles.weeklyScheduleCardDark : styles.weeklyScheduleCard
                     }`}
                   >
-                    {t.nextClass.link}
-                  </button>
-                </div>
-
-                <div
-                  className={`col-span-6 lg:col-span-3 rounded-2xl p-3.5 flex flex-col justify-between ${
-                    isDark ? styles.examCardDark : styles.examCard
-                  }`}
-                >
-                  <span
-                    className={`text-[10px] font-bold tracking-[0.12em] uppercase ${
-                      isDark ? 'text-emerald-300' : 'text-[#2F6F4E]'
-                    }`}
-                  >
-                    {t.exam.eyebrow}
-                  </span>
-                  <div className="my-1">
-                    <p className="text-base xl:text-lg font-bold mb-0">{t.exam.title}</p>
-                    <p
-                      className={`text-[11px] mb-0 ${
-                        isDark ? 'text-emerald-200/80' : 'text-[#426E55]'
-                      }`}
-                    >
-                      {t.exam.countdown}
-                    </p>
-                  </div>
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => setActiveSection('courses')}
-                      className={`badge rounded-pill border-0 font-semibold px-2.5 py-1 text-[11px] cursor-pointer ${
-                        isDark
-                          ? 'bg-emerald-900/80 text-emerald-200'
-                          : 'bg-[#CCEAD8] text-[#21593A]'
-                      }`}
-                    >
-                      {t.exam.countdown}
-                    </button>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold tracking-[0.14em] uppercase text-[#9B7218]">
+                        {scheduleDay ? `${scheduleDay} ${t.scheduleDaySuffix}` : t.scheduleTitle}
+                      </span>
+                      {scheduleDay ? (
+                        <button type="button" onClick={() => setScheduleDay(null)} className="border-0 bg-transparent p-0 text-[9px] font-semibold text-[#9B7218]">{t.allDays}</button>
+                      ) : <CalendarDays className="w-4 h-4 text-[#9B7218]" />}
+                    </div>
+                    {scheduleDay ? (
+                      <p className="mt-2 mb-0 text-[10px] font-semibold">{weeklySchedule.find(([day]) => day === scheduleDay)?.[1]}</p>
+                    ) : (
+                      <div className="mt-3 grid grid-cols-4 gap-1.5">
+                        {weeklySchedule.map(([day, activity]) => (
+                          <button
+                            key={day}
+                            type="button"
+                            onClick={() => setScheduleDay(day)}
+                            aria-label={`${day} ${t.scheduleDaySuffix}: ${activity}`}
+                            className="min-w-0 whitespace-nowrap rounded-lg px-1 py-2 border border-[#E5B53B]/35 bg-[#E5B53B]/12 text-center text-[9px] leading-tight font-semibold text-[#F6DDA0] cursor-pointer transition-colors hover:bg-[#E5B53B]/25"
+                          >
+                            {day}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -532,8 +497,9 @@ export const HomeDashboard = ({
          ========================================================= */}
       <div
         className={`md:hidden w-full h-full flex flex-col justify-between overflow-hidden ${
-          isDark ? 'bg-[#14060A] text-[#F6ECE0]' : 'bg-[#FDF8EE] text-[#4B0D18]'
+          activeSection === 'mezmur' ? 'text-[#4B0D18]' : isDark ? 'bg-[#14060A] text-[#F6ECE0]' : 'bg-[#FDF8EE] text-[#4B0D18]'
         }`}
+        style={activeSection === 'mezmur' ? { backgroundColor: '#F6E8E9' } : undefined}
       >
         {activeSection === 'home' ? (
           <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-4 space-y-3">
@@ -558,7 +524,7 @@ export const HomeDashboard = ({
                       isDark ? 'text-[#C8B29D]' : 'text-[#7B6B5C]'
                     }`}
                   >
-                    {t.mobileGreeting}
+                    {session?.mode === 'guest' ? t.guestWelcome : t.mobileGreeting}
                   </p>
                   <h1
                     className={`font-serif text-[1.45rem] font-bold leading-tight mb-0 truncate ${
@@ -679,64 +645,46 @@ export const HomeDashboard = ({
             {/* Mobile Slim Bible Quote of the Moment */}
             <BibleQuote compact theme={theme} />
 
-            {/* Mobile 2-Column Info Cards */}
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => setActiveSection('events')}
-                className={`rounded-2xl p-3 text-left flex items-center justify-between gap-1 cursor-pointer ${
-                  isDark ? styles.nextClassCardDark : styles.nextClassCard
-                }`}
-              >
-                <div className="min-w-0">
-                  <div
-                    className={`flex items-center gap-1 text-[10px] font-bold mb-1 ${
-                      isDark ? 'text-[#F6D57A]' : 'text-[#7A5B1A]'
-                    }`}
+            <div
+              className={`w-full rounded-2xl border px-3 py-2 text-white ${
+                isDark ? styles.weeklyScheduleCardDark : styles.weeklyScheduleCard
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[9px] font-bold tracking-[0.12em] uppercase text-[#F6D57A]">
+                  {scheduleDay ? `${scheduleDay} ${t.scheduleDaySuffix}` : t.scheduleTitle}
+                </span>
+                {scheduleDay ? (
+                  <button
+                    type="button"
+                    onClick={() => setScheduleDay(null)}
+                    className="border-0 bg-transparent p-0 text-[9px] font-semibold text-[#F6D57A]"
                   >
-                    <Calendar className="w-3 h-3 shrink-0" />
-                    <span className="truncate">{t.nextClass.eyebrow}</span>
-                  </div>
-                  <p className="text-sm font-bold mb-0">{t.nextClass.time}</p>
-                  <p
-                    className={`text-[10px] mb-0 truncate ${
-                      isDark ? 'text-[#DFC9A4]' : 'text-[#7B6542]'
-                    }`}
-                  >
-                    {t.nextClass.location}
-                  </p>
-                </div>
-                <ChevronRight
-                  className={`w-4 h-4 shrink-0 ${
-                    isDark ? 'text-[#F6D57A]' : 'text-[#7A5B1A]'
-                  }`}
-                />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveSection('courses')}
-                className={`rounded-2xl p-3 text-left cursor-pointer ${
-                  isDark ? styles.examCardDark : styles.examCard
-                }`}
-              >
-                <div
-                  className={`flex items-center gap-1 text-[10px] font-bold mb-1 ${
-                    isDark ? 'text-emerald-300' : 'text-[#2F6F4E]'
-                  }`}
-                >
-                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.exam.eyebrow}</span>
-                </div>
-                <p className="text-sm font-bold mb-0">{t.exam.title}</p>
-                <p
-                  className={`text-[10px] mb-0 ${
-                    isDark ? 'text-emerald-200/80' : 'text-[#426E55]'
-                  }`}
-                >
-                  {t.exam.countdownLower}
+                    {t.allDays}
+                  </button>
+                ) : (
+                  <CalendarDays className="w-4 h-4 text-[#F6D57A]" />
+                )}
+              </div>
+              {scheduleDay ? (
+                <p className="mt-2 mb-0 text-[10px] font-semibold">
+                  {weeklySchedule.find(([day]) => day === scheduleDay)?.[1]}
                 </p>
-              </button>
+              ) : (
+                <div className="mt-2 grid grid-cols-4 gap-1.5">
+                  {weeklySchedule.map(([day, activity]) => (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => setScheduleDay(day)}
+                      aria-label={`${day} ${t.scheduleDaySuffix}: ${activity}`}
+                      className="min-w-0 whitespace-nowrap rounded-lg px-1 py-2 border border-[#E5B53B]/35 bg-[#E5B53B]/12 text-center text-[9px] leading-tight font-semibold text-[#F6DDA0] cursor-pointer transition-colors hover:bg-[#E5B53B]/25"
+                    >
+                      {day}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Mobile 4x2 Natural Church Icon Tiles */}

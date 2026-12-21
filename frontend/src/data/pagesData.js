@@ -1,3 +1,14 @@
+import churchHeroImg from '../assets/church-hero.webp';
+import felegeSealImg from '../assets/felege-seal.webp';
+import coursesImg from '../assets/tiles/courses.jpg';
+import mezmurImg from '../assets/tiles/mezmur.jpg';
+import galleryImg from '../assets/tiles/gallery.jpg';
+import volunteerImg from '../assets/tiles/volunteer.jpg';
+import auditImg from '../assets/tiles/audit.jpg';
+import flockImg from '../assets/tiles/flock.jpg';
+import churchHistoryImg from '../assets/tiles/church-history.jpg';
+import schoolHistoryImg from '../assets/tiles/school-history.jpg';
+
 export const coursesData = {
   summary: {
     currentLevel: 'Grade 2',
@@ -40,19 +51,42 @@ export const coursesData = {
     {
       id: 'grade-4',
       name: 'Grade 4',
-      status: 'Locked',
+      status: 'Available',
       percent: 0,
-      coursesLabel: 'Complete Grade 3 to unlock',
-      locked: true,
+      coursesLabel: 'Courses available',
+      actionLabel: 'Explore Grade 4 →',
+      locked: false,
     },
     {
       id: 'grade-5',
       name: 'Grade 5',
-      status: 'Locked',
+      status: 'Available',
       percent: 0,
-      coursesLabel: 'Complete Grade 4 to unlock',
-      locked: true,
+      coursesLabel: 'Courses available',
+      actionLabel: 'Explore Grade 5 →',
+      locked: false,
     },
+    {
+      id: 'grade-6',
+      name: 'Grade 6',
+      status: 'Available',
+      percent: 0,
+      coursesLabel: 'Courses available',
+      actionLabel: 'Explore Grade 6 →',
+      locked: false,
+    },
+    ...Array.from({ length: 6 }, (_, index) => {
+      const gradeNumber = index + 7;
+      return {
+        id: `grade-${gradeNumber}`,
+        name: `Grade ${gradeNumber}`,
+        status: 'Available',
+        percent: 0,
+        coursesLabel: 'Courses available',
+        actionLabel: `Explore Grade ${gradeNumber} →`,
+        locked: false,
+      };
+    }),
   ],
   grade2Courses: [
     {
@@ -145,11 +179,21 @@ export const coursesData = {
 
 export const mezmurData = {
   categories: [
-    { id: 'st-michael', title: 'St. Michael', am: 'ሚካኤል', count: 12 },
-    { id: 'everyday', title: 'Everyday Mezmur', am: 'የዕለት መዝሙር', count: 18 },
-    { id: 'epiphany', title: 'Epiphany', am: 'ጥምቀት', count: 9 },
-    { id: 'st-mary', title: 'St. Mary', am: 'ማርያም', count: 15 },
-    { id: 'st-gabriel', title: 'St. Gabriel', am: 'ገብርኤል', count: 8 },
+    { id: 'st-michael', title: 'St. Michael', am: 'ሚካኤል' },
+    { id: 'praise', title: 'Praise & Thanksgiving', am: 'የምስጋና' },
+    { id: 'repentance', title: 'Repentance', am: 'የንስሐ' },
+    { id: 'saint-mary', title: 'Saint Mary', am: 'የእመቤታችን' },
+    { id: 'angels-saints', title: 'Angels & Saints', am: 'የመላእክትና የቅዱሳን' },
+    { id: 'wedding-celebration', title: 'Wedding & Celebration', am: 'የሰርግ / ቸብቸቦ' },
+    { id: 'enkutatash', title: 'Enkutatash (New Year)', am: 'እንቁጣጣሽ' },
+    { id: 'meskel', title: 'Meskel', am: 'መስቀል' },
+    { id: 'timket', title: 'Timket (Epiphany)', am: 'ጥምቀት' },
+    { id: 'hosanna', title: 'Hosanna (Palm Sunday)', am: 'ሆሳዕና' },
+    { id: 'tinsae', title: 'Tinsae (Easter)', am: 'ትንሳኤ' },
+    { id: 'st-john', title: 'St. John', am: 'የቅዱስ ዮሐንስ መዝሙራት' },
+    { id: 'kidane-mihret', title: 'Kidane Mihret', am: 'የኪዳነ ምሕረት መዝሙራት' },
+    { id: 'medhanealem', title: 'Medhanealem', am: 'የመድኃኔዓለም መዝሙራት' },
+    { id: 'kana-zegelila', title: 'Kana Zegelila', am: 'የቃና ዘገሊላ መዝሙራት' },
   ],
   tracks: [
     {
@@ -336,16 +380,17 @@ export const galleryData = {
       location: 'St. Michael Church, Woldiya',
       photosCount: 240,
       videosCount: 12,
+      coverImage: churchHeroImg,
       description:
         'Annual parish feast, procession, and Sunday school choir performance.',
       tags: ['Choir Performance', 'Procession', 'Liturgical Service'],
       media: [
-        { id: 'p1', title: 'St. Michael Procession Icon', type: 'Photo', tag: 'Procession', caption: 'Clergy and deacons leading the annual St. Michael feast procession.' },
-        { id: 'p2', title: 'St. Michael Cathedral Courtyard', type: 'Photo', tag: 'Liturgical Service', caption: 'Morning congregation gathered across the courtyard in Woldiya.' },
-        { id: 'p3', title: 'Sunday School Youth Prayer', type: 'Photo', tag: 'Choir Performance', caption: 'Youth students in white netela joining morning prayer.' },
-        { id: 'p4', title: 'Priests & Ceremonial Umbrellas', type: 'Photo', tag: 'Liturgical Service', caption: 'Parish clergy vested for the annual feast celebration.' },
-        { id: 'p5', title: 'St. Michael Choir Hymns (Mezmur)', type: 'Video', duration: '4:15', tag: 'Choir Performance', caption: 'Live recording of the Felege Mihret choir hymn.' },
-        { id: 'p6', title: 'Annual Procession Highlights', type: 'Video', duration: '6:30', tag: 'Procession', caption: 'Highlights from the courtyard procession and kebero drums.' },
+        { id: 'p1', image: churchHeroImg, title: 'St. Michael Church Courtyard', type: 'Photo', tag: 'Liturgical Service', caption: 'Golden morning light over St. Michael Church, Woldiya.' },
+        { id: 'p2', image: galleryImg, title: 'Procession Umbrellas & Icon', type: 'Photo', tag: 'Procession', caption: 'Clergy and deacons leading the annual feast procession.' },
+        { id: 'p3', image: flockImg, title: 'Tabot Procession Vestments', type: 'Photo', tag: 'Liturgical Service', caption: 'Parish priest carrying the Tabot under ceremonial canopy.' },
+        { id: 'p4', image: mezmurImg, title: 'Liturgical Kebero Drums', type: 'Photo', tag: 'Choir Performance', caption: 'Traditional Kebero drums prepared for choir hymns.' },
+        { id: 'p5', image: volunteerImg, title: 'Sunday School Scholars', type: 'Video', duration: '4:15', tag: 'Choir Performance', caption: 'Live recording of the Felege Mihret choir scholars.' },
+        { id: 'p6', image: schoolHistoryImg, title: 'Ethiopian Processional Cross', type: 'Video', duration: '6:30', tag: 'Procession', caption: 'Sacred brass processional cross carried at the feast.' },
       ],
     },
     {
@@ -356,9 +401,14 @@ export const galleryData = {
       location: 'Woldiya City Gathering',
       photosCount: 156,
       videosCount: 6,
+      coverImage: galleryImg,
       description: 'Epiphany water blessing, choir hymns, and parish fellowship.',
       tags: ['Procession', 'Liturgical Service'],
-      media: [],
+      media: [
+        { id: 't1', image: galleryImg, title: 'Timket Ceremonial Umbrellas', type: 'Photo', tag: 'Procession', caption: 'Ceremonial umbrellas and crosses at Epiphany celebration.' },
+        { id: 't2', image: flockImg, title: 'Tabot Blessing Procession', type: 'Photo', tag: 'Liturgical Service', caption: 'Priests escorting the sacred Tabot in gold vestments.' },
+        { id: 't3', image: churchHeroImg, title: 'Morning Gathering at St. Michael', type: 'Photo', tag: 'Liturgical Service', caption: 'Parishioners assembling before the Timket procession.' },
+      ],
     },
     {
       id: 'meskel',
@@ -368,9 +418,14 @@ export const galleryData = {
       location: 'St. Michael Grounds',
       photosCount: 112,
       videosCount: 8,
+      coverImage: schoolHistoryImg,
       description: 'Evening Demera bonfire, hymns, and Sunday school candle procession.',
       tags: ['Choir Performance', 'Procession'],
-      media: [],
+      media: [
+        { id: 'ms1', image: schoolHistoryImg, title: 'Ornate Ethiopian Cross', type: 'Photo', tag: 'Procession', caption: 'Blessing of the Demera with the ornate Ethiopian cross.' },
+        { id: 'ms2', image: mezmurImg, title: 'Meskel Choir Kebero', type: 'Photo', tag: 'Choir Performance', caption: 'Choir rhythms accompanying the Meskel hymns.' },
+        { id: 'ms3', image: churchHistoryImg, title: 'Historic Stone Sanctuary', type: 'Photo', tag: 'Procession', caption: 'Heritage view celebrating the Finding of the True Cross.' },
+      ],
     },
     {
       id: 'christmas',
@@ -380,9 +435,13 @@ export const galleryData = {
       location: 'Main Church Hall',
       photosCount: 98,
       videosCount: 4,
+      coverImage: coursesImg,
       description: 'Genna night liturgy and youth choral hymns.',
       tags: ['Liturgical Service'],
-      media: [],
+      media: [
+        { id: 'ch1', image: coursesImg, title: 'Illuminated Gospel Reading', type: 'Photo', tag: 'Liturgical Service', caption: 'Nativity Gospel reading from ancient Ge’ez manuscripts.' },
+        { id: 'ch2', image: auditImg, title: 'Ge’ez Liturgical Text', type: 'Photo', tag: 'Liturgical Service', caption: 'Traditional parchment hymnbook used during Genna vigil.' },
+      ],
     },
     {
       id: 'easter',
@@ -392,9 +451,13 @@ export const galleryData = {
       location: 'St. Michael Cathedral',
       photosCount: 135,
       videosCount: 5,
+      coverImage: churchHistoryImg,
       description: 'Fasika vigil service, candle lighting, and morning joy.',
       tags: ['Liturgical Service'],
-      media: [],
+      media: [
+        { id: 'ea1', image: churchHistoryImg, title: 'Monolithic Sanctuary', type: 'Photo', tag: 'Liturgical Service', caption: 'Holy Week prayers inspired by Bete Giyorgis heritage.' },
+        { id: 'ea2', image: felegeSealImg, title: 'Felege Mihret Crest', type: 'Photo', tag: 'Liturgical Service', caption: 'Sunday School seal commemorating 1979 E.C. service.' },
+      ],
     },
     {
       id: 'youth-programs',
@@ -404,9 +467,14 @@ export const galleryData = {
       location: 'Education & Fellowship',
       photosCount: 180,
       videosCount: 14,
+      coverImage: volunteerImg,
       description: 'Grade 1–5 graduation, Scripture quiz, and choir fellowship.',
       tags: ['Choir Performance'],
-      media: [],
+      media: [
+        { id: 'yp1', image: volunteerImg, title: 'Sunday School Scholars', type: 'Photo', tag: 'Choir Performance', caption: 'Aquwaquwam and Zema scholars serving together.' },
+        { id: 'yp2', image: mezmurImg, title: 'Youth Zema Practice', type: 'Photo', tag: 'Choir Performance', caption: 'Drums and sistrum workshop for Grade 1–5 students.' },
+        { id: 'yp3', image: auditImg, title: 'Scripture Study Ledger', type: 'Photo', tag: 'Choir Performance', caption: 'Reading Ge’ez and Amharic biblical manuscripts.' },
+      ],
     },
   ],
 };

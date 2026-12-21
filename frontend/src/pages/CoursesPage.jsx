@@ -12,7 +12,7 @@ import {
   Play,
   Trophy,
 } from 'lucide-react';
-import churchHeroImg from '../assets/church-hero.webp';
+import coursesHeroImg from '../assets/courses-hero-transparent.png';
 import { coursesData } from '../data/pagesData';
 import styles from './PagesShared.module.css';
 
@@ -38,7 +38,7 @@ export const CoursesPage = () => {
   if (level === 'course') {
     const progressPct = Math.round((completedLessons.length / 4) * 100);
     return (
-      <div className="space-y-4">
+      <div className={`min-h-full space-y-4 rounded-xl p-3 ${styles.coursePageBackground}`}>
         <div className={styles.pageHeader}>
           <div>
             <button
@@ -326,7 +326,7 @@ export const CoursesPage = () => {
 
   if (level === 'grade2') {
     return (
-      <div className="space-y-4">
+      <div className={`min-h-full space-y-4 rounded-xl p-3 ${styles.coursePageBackground}`}>
         <div>
           <button
             type="button"
@@ -444,44 +444,38 @@ export const CoursesPage = () => {
   }
 
   return (
-    <div className="space-y-4">
-      <div>
-        <p className="text-[11px] font-medium text-[#7B6B5C] mb-0">
-          ትምህርቶች · My Courses
-        </p>
-        <h1 className="font-serif text-2xl xl:text-3xl font-bold text-[#580917] mb-0">
-          My Courses
-        </h1>
-        <p className="text-xs text-[#6E6259] mb-0">Learn. Grow. Serve God.</p>
-      </div>
-
+    <div className={`min-h-full space-y-4 rounded-xl p-3 ${styles.coursePageBackground}`}>
       {/* Hero Dashboard Banner */}
-      <div className={`relative overflow-hidden p-5 text-white ${styles.maroonBanner}`}>
+      <div className={`relative overflow-hidden rounded-2xl p-4 sm:p-5 text-white ${styles.maroonBanner}`}>
         <img
-          src={churchHeroImg}
-          alt="Felege Mihret"
-          className="position-absolute top-0 end-0 h-100 w-50 object-cover opacity-35 d-none d-md-block"
+          src={coursesHeroImg}
+          alt="Two red and brown Orthodox prayer books"
+          className="position-absolute top-2 end-2 h-20 w-24 object-contain sm:hidden"
         />
-        <div className="relative z-10 max-w-xl">
-          <p className="text-[11px] font-bold tracking-widest text-[#E5B53B] uppercase mb-1">
-            FELEGE MIHRET SUNDAY SCHOOL • ST. MICHAEL, WOLDIYA
-          </p>
-          <h2 className="font-serif text-2xl font-bold text-white mb-1">
+        <div className="position-absolute top-0 bottom-0 end-0 w-1/2 p-2 hidden sm:block">
+          <img
+            src={coursesHeroImg}
+            alt=""
+            className="w-100 h-100 object-contain"
+          />
+        </div>
+        <div className="relative z-10 w-full pt-20 sm:max-w-[48%] sm:pt-0">
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-white mb-1 leading-tight">
             My Courses & Learning Dashboard
           </h2>
-          <p className="text-xs text-white/85 mb-3">
+          <p className="text-[11px] sm:text-xs text-white/85 mb-3">
             Select a grade, study your lessons, complete exercises, and track your academic promotion.
           </p>
-          <div className="inline-flex flex-wrap gap-2 rounded-xl bg-black/30 border border-white/15 px-3 py-1.5 text-xs">
-            <span>
+          <div className="block w-fit space-y-1 rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-[10px] sm:flex sm:w-full sm:flex-row sm:flex-nowrap sm:items-center sm:justify-between sm:gap-1 sm:space-y-0 sm:py-1.5 sm:text-[10px] lg:text-xs">
+            <span className="block whitespace-nowrap sm:inline">
               Current Level: <strong>{coursesData.summary.currentLevel}</strong>
             </span>
-            <span>•</span>
-            <span>
+            <span className="hidden sm:inline">•</span>
+            <span className="block whitespace-nowrap sm:inline">
               Total Courses: <strong>{coursesData.summary.totalCourses}</strong>
             </span>
-            <span>•</span>
-            <span>
+            <span className="hidden sm:inline">•</span>
+            <span className="block whitespace-nowrap sm:inline">
               Overall: <strong>{coursesData.summary.overallCompletion}%</strong>
             </span>
           </div>
@@ -489,134 +483,51 @@ export const CoursesPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-8 space-y-4">
-          {/* Current Grade Progression Bar */}
-          <div className={`p-4 flex flex-wrap items-center justify-between gap-3 ${styles.surfaceCard}`}>
-            <div className="flex-1 min-w-[220px]">
-              <p className="text-[11px] font-bold uppercase text-[#8A7B6D] mb-1">
-                CURRENT GRADE: GRADE 1 & 2 PROGRESSION
-              </p>
-              <p className="text-base font-bold text-[#4B0D18] mb-1.5">
-                Grade 1 • 5 Courses • 82% Complete
-              </p>
-              <div className="w-full h-2.5 rounded-full bg-[#EFE7D6] overflow-hidden mb-1">
-                <div className="h-full bg-[#E5B53B] rounded-full w-[82%]" />
-              </div>
-              <p className="text-[11px] text-[#7A6C5E] mb-0">
-                Promotion Rule: Complete all courses to unlock next grade
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setLevel('grade2')}
-              className={`btn rounded-xl px-4 py-2 text-sm inline-flex items-center gap-1.5 ${styles.goldBtn}`}
-            >
-              View Details
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-
+        <div className="lg:col-span-12 space-y-4">
           {/* Previous & Current Grades */}
           <div>
-            <h3 className="text-sm font-bold text-[#580917] mb-2">
+            <h3 className={`text-sm font-bold mb-2 ${styles.courseSectionTitle}`}>
               Previous & Current Grades
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {coursesData.grades
-                .filter((g) => !g.locked)
-                .map((grade) => (
-                  <div key={grade.id} className={`p-3.5 ${styles.interactiveCard}`}>
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span className="text-sm font-bold text-[#4B0D18]">
-                        {grade.name}
-                      </span>
-                    </div>
-                    <p className="text-xs font-semibold text-sky-700 mb-1">
-                      {grade.status} • {grade.percent}%
-                    </p>
-                    <p className="text-[11px] text-[#7A6C5E] mb-2.5">
-                      {grade.coursesLabel}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setLevel('grade2')}
-                      className={`btn btn-sm rounded-lg px-3 py-1 text-xs ${styles.maroonOutlineBtn}`}
-                    >
-                      {grade.actionLabel}
-                    </button>
-                  </div>
-                ))}
-            </div>
-          </div>
-
-          {/* Locked Grades */}
-          <div>
-            <h3 className="text-sm font-bold text-[#580917] mb-2">
-              Locked Grades
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {coursesData.grades
-                .filter((g) => g.locked)
                 .map((grade) => (
                   <div
                     key={grade.id}
-                    className={`p-3.5 flex items-center gap-3 opacity-80 ${styles.surfaceCard}`}
+                    className={`p-3.5 ${grade.locked ? styles.surfaceCard : styles.interactiveCard}`}
                   >
-                    <div className="w-9 h-9 rounded-xl bg-[#EFE9DC] text-[#7A6C5E] flex items-center justify-center">
-                      <Lock className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-[#4B0D18] mb-0">
+                    <div className="flex items-center gap-1.5 mb-1">
+                      {grade.locked ? (
+                        <Lock className="w-4 h-4 text-[#8E8278]" />
+                      ) : (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      )}
+                      <span className={`text-sm font-bold ${styles.gradeName}`}>
                         {grade.name}
-                      </p>
-                      <p className="text-xs text-[#7A6C5E] mb-0">
-                        {grade.coursesLabel}
-                      </p>
+                      </span>
                     </div>
+                    <p className={`text-xs font-semibold mb-1 ${grade.locked ? 'text-[#8E8278]' : 'text-sky-700'} ${styles.gradeStatus}`}>
+                      {grade.locked ? grade.status : `${grade.status} • ${grade.percent}%`}
+                    </p>
+                    <p className={`text-[11px] mb-2.5 ${styles.gradeDetail}`}>
+                      {grade.coursesLabel}
+                    </p>
+                    {!grade.locked && (
+                      <button
+                        type="button"
+                        onClick={() => setLevel('grade2')}
+                        className={`btn btn-sm rounded-lg px-3 py-1 text-xs ${styles.maroonOutlineBtn}`}
+                      >
+                        {grade.actionLabel}
+                      </button>
+                    )}
                   </div>
                 ))}
             </div>
           </div>
+
         </div>
 
-        {/* Right Academic Standing */}
-        <div className="lg:col-span-4">
-          <div className={`p-4 space-y-3 ${styles.surfaceCard}`}>
-            <h3 className="text-sm font-bold text-[#580917] inline-flex items-center gap-2 mb-0">
-              <GraduationCap className="w-4 h-4 text-[#580917]" />
-              Academic Standing
-            </h3>
-            <div className="flex justify-between text-xs border-b border-[#EFE6D5] pb-2">
-              <span>Passed</span>
-              <strong className="text-[#4B0D18]">{coursesData.summary.passed}</strong>
-            </div>
-            <div className="flex justify-between text-xs border-b border-[#EFE6D5] pb-2">
-              <span>Enrolled</span>
-              <strong className="text-[#4B0D18]">{coursesData.summary.enrolled}</strong>
-            </div>
-            <div>
-              <p className="text-xs text-[#6E6259] mb-0">Average Score</p>
-              <p className="text-2xl font-bold text-[#580917] mb-0">
-                {coursesData.summary.averageScore}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[#6E6259] mb-0">Automatic Promotion</p>
-              <p className="text-xs font-bold text-[#4B0D18] mb-0">
-                {coursesData.summary.promotionNote}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setLevel('grade2')}
-              className={`btn w-100 rounded-xl py-2 text-xs inline-flex items-center justify-center gap-1.5 ${styles.maroonBtn}`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Open Grade 2 Curriculum
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
