@@ -77,7 +77,6 @@ export const homeTranslations = {
       { id: 'home', label: 'Home' },
       { id: 'courses', label: 'My Courses' },
       { id: 'mezmur', label: 'Mezmur' },
-      { id: 'events', label: 'Events' },
       { id: 'gallery', label: 'Gallery' },
       { id: 'volunteer', label: 'Volunteer Work' },
       { id: 'audit', label: 'Audit & Inspection' },
@@ -89,7 +88,6 @@ export const homeTranslations = {
     mobileTabs: [
       { id: 'home', label: 'Home' },
       { id: 'mezmur', label: 'Mezmur' },
-      { id: 'events', label: 'Events' },
       { id: 'profile', label: 'Profile' },
     ],
     categories: [
@@ -251,7 +249,6 @@ export const homeTranslations = {
       { id: 'home', label: 'መነሻ' },
       { id: 'courses', label: 'ትምህርቶቼ' },
       { id: 'mezmur', label: 'መዝሙር' },
-      { id: 'events', label: 'መርሐ ግብር' },
       { id: 'gallery', label: 'ማዕከለ ስዕላት' },
       { id: 'volunteer', label: 'የበጎ ፈቃድ ሥራ' },
       { id: 'audit', label: 'ኦዲት እና ኢንስፔክሽን' },
@@ -263,7 +260,6 @@ export const homeTranslations = {
     mobileTabs: [
       { id: 'home', label: 'መነሻ' },
       { id: 'mezmur', label: 'መዝሙር' },
-      { id: 'events', label: 'መርሐ ግብር' },
       { id: 'profile', label: 'መገለጫ' },
     ],
     categories: [

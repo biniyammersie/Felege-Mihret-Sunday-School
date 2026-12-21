@@ -83,7 +83,7 @@ export const HomeDashboard = ({
       case 'courses':
         return <CoursesPage />;
       case 'mezmur':
-        return <MezmurPage />;
+        return <MezmurPage theme={theme} />;
       case 'events':
         return <EventsPage />;
       case 'gallery':
@@ -180,7 +180,7 @@ export const HomeDashboard = ({
       className={`h-dvh w-full overflow-hidden flex ${styles.workspace} ${
         isDark ? styles.workspaceDark : ''
       }`}
-      style={activeSection === 'mezmur' ? { backgroundColor: '#F6E8E9' } : undefined}
+      style={activeSection === 'mezmur' ? { backgroundColor: isDark ? '#14060A' : '#F6E8E9' } : undefined}
     >
       {/* Desktop Collapsible Sidebar & Mobile/Tablet Slide-Over Drawer */}
       <HomeSidebar
@@ -221,13 +221,6 @@ export const HomeDashboard = ({
                 </button>
 
                 <div className="min-w-0">
-                  <p
-                    className={`text-[11px] font-medium mb-0 truncate ${
-                      isDark ? 'text-[#C8B29D]' : 'text-[#7B6B5C]'
-                    }`}
-                  >
-                    {t.headerBreadcrumb}
-                  </p>
                   <div className="flex items-baseline gap-3 flex-wrap">
                     <h1
                       className={`font-serif text-2xl xl:text-[1.9rem] font-bold leading-tight mb-0 ${
@@ -499,13 +492,13 @@ export const HomeDashboard = ({
         className={`md:hidden w-full h-full flex flex-col justify-between overflow-hidden ${
           activeSection === 'mezmur' ? 'text-[#4B0D18]' : isDark ? 'bg-[#14060A] text-[#F6ECE0]' : 'bg-[#FDF8EE] text-[#4B0D18]'
         }`}
-        style={activeSection === 'mezmur' ? { backgroundColor: '#F6E8E9' } : undefined}
+        style={activeSection === 'mezmur' ? { backgroundColor: isDark ? '#14060A' : '#F6E8E9' } : undefined}
       >
         {activeSection === 'home' ? (
           <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-4 space-y-3">
             {/* Mobile Home Header */}
-            <header className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
+            <header className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
@@ -518,27 +511,7 @@ export const HomeDashboard = ({
                 >
                   <Menu className="w-4.5 h-4.5" />
                 </button>
-                <div className="min-w-0">
-                  <p
-                    className={`text-[11px] mb-0 ${
-                      isDark ? 'text-[#C8B29D]' : 'text-[#7B6B5C]'
-                    }`}
-                  >
-                    {session?.mode === 'guest' ? t.guestWelcome : t.mobileGreeting}
-                  </p>
-                  <h1
-                    className={`font-serif text-[1.45rem] font-bold leading-tight mb-0 truncate ${
-                      isDark ? 'text-[#F6D57A]' : 'text-[#580917]'
-                    }`}
-                  >
-                    {session?.mode === 'guest'
-                      ? t.guestName
-                      : session?.name || t.studentName}
-                  </h1>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex shrink-0 items-center gap-1.5">
                 <ThemeToggle theme={theme} onToggle={onToggleTheme} />
                 <LanguageToggle
                   language={language}
@@ -560,6 +533,18 @@ export const HomeDashboard = ({
                     </span>
                   )}
                 </button>
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                  <h1 className={`mb-0 font-serif text-2xl font-bold leading-tight ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
+                    {t.pageTitle}
+                  </h1>
+                  <span className={`text-xs sm:text-sm ${isDark ? 'text-[#D6C2AF]' : 'text-[#6E6259]'}`}>
+                    {session?.mode === 'guest' ? t.guestWelcome : t.welcomeBack}
+                  </span>
+                </div>
               </div>
             </header>
 
