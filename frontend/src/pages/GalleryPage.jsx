@@ -12,7 +12,6 @@ import {
   Share2,
   X,
 } from 'lucide-react';
-import churchHeroImg from '../assets/church-hero.webp';
 import { galleryData } from '../data/pagesData';
 import { getFeaturedAlbumId, setFeaturedAlbumId } from '../services/featuredAlbumService';
 import styles from './PagesShared.module.css';
@@ -120,7 +119,7 @@ export const GalleryPage = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 w-full min-w-0">
           {activeMedia.map((item, idx) => (
             <button
               key={item.id}
@@ -128,31 +127,18 @@ export const GalleryPage = () => {
               onClick={() => setLightboxIdx(idx)}
               className={`text-left overflow-hidden p-0 cursor-pointer ${styles.interactiveCard}`}
             >
-              <div className="relative h-44 w-full overflow-hidden">
+              <div className="relative aspect-square w-full overflow-hidden">
                 <img
-                  src={churchHeroImg}
+                  src={item.image || selectedAlbum.coverImage}
                   alt={item.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="position-absolute bottom-0 start-0 end-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent text-white flex items-center justify-between">
-                  <span className="text-xs font-semibold truncate">
-                    {item.title}
+                {item.type === 'Video' && (
+                  <span className="position-absolute bottom-0 end-0 m-2 badge rounded-pill bg-[#E5B53B] text-[#3D050F] text-[10px] inline-flex items-center gap-1">
+                    <Play className="w-2.5 h-2.5" />
+                    {item.duration}
                   </span>
-                  {item.type === 'Video' && (
-                    <span className="badge rounded-pill bg-[#E5B53B] text-[#3D050F] text-[10px] inline-flex items-center gap-1">
-                      <Play className="w-2.5 h-2.5" />
-                      {item.duration}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="p-3">
-                <span className="text-[11px] font-semibold text-[#8C6108]">
-                  {item.tag}
-                </span>
-                <p className="text-xs text-[#6E6259] mb-0 mt-0.5 truncate">
-                  {item.caption}
-                </p>
+                )}
               </div>
             </button>
           ))}
@@ -177,7 +163,7 @@ export const GalleryPage = () => {
               </div>
               <div className="relative h-72 sm:h-96 w-full">
                 <img
-                  src={churchHeroImg}
+                  src={lightboxItem.image || selectedAlbum.coverImage}
                   alt={lightboxItem.title}
                   className="w-full h-full object-cover"
                 />
@@ -204,10 +190,7 @@ export const GalleryPage = () => {
                   <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
-              <div className="p-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs text-white/85 mb-0">
-                  {lightboxItem.caption}
-                </p>
+              <div className="p-4 flex flex-wrap items-center justify-end gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -307,9 +290,21 @@ export const GalleryPage = () => {
         }
       >
         {filteredAlbums.map((album) => (
-          <div
+            <div
             key={album.id}
-            onClick={() => setSelectedAlbum(album)}
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              setSelectedAlbum(album);
+              setMediaFilter('All Media');
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setSelectedAlbum(album);
+                setMediaFilter('All Media');
+              }
+            }}
             className={`overflow-hidden cursor-pointer ${
               viewMode === 'list'
                 ? `p-3 flex items-center justify-between gap-3 ${styles.interactiveCard}`
@@ -324,7 +319,7 @@ export const GalleryPage = () => {
               }
             >
               <img
-                src={churchHeroImg}
+                src={album.coverImage || album.media?.[0]?.image}
                 alt={album.title}
                 className="w-full h-full object-cover"
               />
