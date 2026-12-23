@@ -89,11 +89,11 @@ export const HomeDashboard = ({
       case 'gallery':
         return <GalleryPage />;
       case 'volunteer':
-        return <VolunteerPage />;
+        return <VolunteerPage theme={theme} />;
       case 'audit':
-        return <AuditPage />;
+        return <AuditPage theme={theme} />;
       case 'church-history':
-        return <ChurchHistoryPage />;
+        return <ChurchHistoryPage theme={theme} />;
       case 'school-history':
         return <SchoolHistoryPage />;
       case 'flock':

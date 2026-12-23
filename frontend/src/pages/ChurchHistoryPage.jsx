@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowLeft, BookOpen, Church, Star, Users } from 'lucide-react';
+import { ArrowLeft, BookOpen, Church, ImagePlus, Star, Users } from 'lucide-react';
 import churchHeroImg from '../assets/church-hero.webp';
-import felegeSealImg from '../assets/felege-seal.webp';
+import churchArchiveImg from '../assets/albumpic/photo_2025-06-10_22-10-10.jpg';
+import currentAdministratorImg from '../assets/albumpic/b7561169-4ab3-42bb-a705-5b7bb42ee7fa.webp';
 import { churchHistoryData } from '../data/pagesData';
 import styles from './PagesShared.module.css';
 
@@ -12,8 +13,10 @@ const iconByCard = {
   clergy: Star,
 };
 
-export const ChurchHistoryPage = () => {
+export const ChurchHistoryPage = ({ theme = 'light' }) => {
+  const isDark = theme === 'dark';
   const [selectedCard, setSelectedCard] = useState(null);
+  const [selectedFormerAdmin, setSelectedFormerAdmin] = useState(null);
 
   if (selectedCard) {
     return (
@@ -21,54 +24,96 @@ export const ChurchHistoryPage = () => {
         <button
           type="button"
           onClick={() => setSelectedCard(null)}
-          className="btn btn-link p-0 text-decoration-none inline-flex items-center gap-1.5 text-xs font-semibold text-[#7A6248]"
+          className={`btn btn-link p-0 text-decoration-none inline-flex items-center gap-1.5 text-xs font-semibold ${isDark ? 'text-[#F6D57A]' : 'text-[#7A6248]'}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to St. Michael Church History
         </button>
 
-        <h1 className="font-serif text-2xl xl:text-3xl font-bold text-[#580917] mb-0">
+        <h1 className={`font-serif text-2xl xl:text-3xl font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
           {selectedCard.title}
         </h1>
 
         {selectedCard.id === 'administrators' ? (
           <div className="space-y-4">
-            <div className={`p-5 ${styles.maroonBanner}`}>
-              <span className="badge rounded-pill bg-[#E5B53B] text-[#3D050F] text-xs mb-2">
-                Current Administrator
-              </span>
-              <h2 className="font-serif text-2xl font-bold text-white mb-1">
-                {selectedCard.currentAdmin.name}
-              </h2>
-              <p className="text-xs text-[#F6D57A] mb-2">
-                In Office Since: {selectedCard.currentAdmin.since} • Education:{' '}
-                {selectedCard.currentAdmin.education}
-              </p>
-              <p className="text-sm text-white/90 mb-0 leading-relaxed max-w-2xl">
-                {selectedCard.currentAdmin.bio}
-              </p>
+            {selectedFormerAdmin ? (
+              <div className={`p-5 ${styles.surfaceCard}`}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedFormerAdmin(null)}
+                  className={`btn btn-link p-0 text-decoration-none inline-flex items-center gap-1.5 text-xs font-semibold mb-3 ${isDark ? 'text-[#F6D57A]' : 'text-[#7A6248]'}`}
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Back to Former Administrators
+                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-5 items-start">
+                  <div className="overflow-hidden rounded-2xl border border-[#EAE0CE] bg-[#FDF8EE]">
+                    <img
+                      src={churchHeroImg}
+                      alt={`St. Michael Church archive image for ${selectedFormerAdmin.name}`}
+                      className="h-48 w-full object-cover"
+                    />
+                    <p className="px-3 py-2 text-[10px] text-center text-[#7A6C5E] mb-0">Parish archive image</p>
+                  </div>
+                  <div>
+                    <span className="badge rounded-pill bg-[#FBF2DA] text-[#8C6108] text-xs mb-2">Former Church Administrator</span>
+                    <h2 className={`font-serif text-2xl font-bold mb-1 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>{selectedFormerAdmin.name}</h2>
+                    <p className={`text-sm font-semibold mb-3 ${isDark ? 'text-[#F6D57A]' : 'text-[#8C6108]'}`}>Served {selectedFormerAdmin.years}</p>
+                    <p className={`text-sm leading-relaxed mb-0 ${isDark ? 'text-[#E5DACA]' : 'text-[#5E5248]'}`}>
+                      {selectedFormerAdmin.bio || `${selectedFormerAdmin.name} served as an administrator of St. Michael Church during ${selectedFormerAdmin.years}. This profile is part of the parish leadership history.`}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <>
+            <div className={`relative isolate min-h-56 sm:min-h-64 overflow-hidden ${styles.maroonBanner}`}>
+              <div className="absolute inset-y-2 right-2 w-[38%] overflow-hidden rounded-2xl border border-white/50 bg-[#3D0710] shadow-lg sm:inset-y-3 sm:right-3 sm:w-[34%]">
+                <img
+                  src={currentAdministratorImg}
+                  alt={selectedCard.currentAdmin.name}
+                  className="h-full w-full object-cover object-[center_18%]"
+                />
+              </div>
+              <div className="relative z-10 flex min-h-56 sm:min-h-64 items-end p-5 sm:p-8">
+                <div className="max-w-[58%] sm:max-w-[56%]">
+                  <span className="inline-flex rounded-full border border-[#F6D57A]/50 bg-[#E5B53B] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#3D050F] shadow-sm">
+                    Current Administrator
+                  </span>
+                  <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-bold text-white mb-1 drop-shadow-md">
+                    {selectedCard.currentAdmin.name}
+                  </h2>
+                  <p className="text-sm font-medium text-[#F6D57A] mb-0">
+                    In Office Since {selectedCard.currentAdmin.since}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className={`p-4 ${styles.surfaceCard}`}>
-              <h3 className="text-sm font-bold text-[#580917] mb-3">
+              <h3 className={`text-sm font-bold mb-3 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
                 Former Administrators
               </h3>
               <div className="space-y-2">
                 {selectedCard.formerAdmins.map((admin) => (
-                  <div
+                  <button
                     key={admin.name}
-                    className="rounded-xl bg-[#FDF8EE] border border-[#EAE0CE] px-3.5 py-2.5 flex items-center justify-between gap-2"
+                    type="button"
+                    onClick={() => setSelectedFormerAdmin(admin)}
+                    className={`w-full text-left rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2 hover:border-[#D6BA86] transition-colors ${isDark ? 'bg-[#2A1018] border-[#5B2733]' : 'bg-[#FDF8EE] border-[#EAE0CE]'}`}
                   >
-                    <span className="text-sm font-semibold text-[#4B0D18]">
+                    <span className={`text-sm font-semibold ${isDark ? 'text-[#F3E8D9]' : 'text-[#4B0D18]'}`}>
                       {admin.name}
                     </span>
-                    <span className="text-xs font-semibold text-[#8C6108]">
+                    <span className={`text-xs font-semibold ${isDark ? 'text-[#F6D57A]' : 'text-[#8C6108]'}`}>
                       {admin.years}
                     </span>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
+              </>
+            )}
           </div>
         ) : (
           <div className={`p-5 space-y-3 ${styles.surfaceCard}`}>
@@ -78,16 +123,17 @@ export const ChurchHistoryPage = () => {
             <p className="text-sm text-[#5E5248] leading-relaxed mb-2">
               {selectedCard.summary}
             </p>
-            <div className="space-y-2">
+            <div className="space-y-4">
               {selectedCard.milestones?.map((m) => (
-                <div
-                  key={m.year}
-                  className="rounded-xl bg-[#FDF8EE] border border-[#EAE0CE] p-3"
-                >
-                  <p className="text-xs font-bold text-[#580917] mb-0.5">
-                    {m.year}
-                  </p>
-                  <p className="text-xs text-[#5E5248] mb-0">{m.detail}</p>
+                <div key={m.year} className={`grid min-h-28 grid-cols-1 sm:grid-cols-[1fr_140px] items-stretch gap-3 rounded-xl border px-2.5 py-0 ${isDark ? 'bg-[#2A1018] border-[#5B2733]' : 'bg-[#FDF8EE] border-[#EAE0CE]'}`}>
+                  <div className="flex flex-col justify-center py-2.5">
+                    <p className={`text-base font-bold mb-1 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>{m.year}</p>
+                    <p className={`text-sm mb-0 ${isDark ? 'text-[#E5DACA]' : 'text-[#5E5248]'}`}>{m.detail}</p>
+                  </div>
+                  <div className="relative h-32 overflow-hidden rounded-2xl border border-[#EAE0CE] bg-[#F4EBDD]">
+                    <img src={currentAdministratorImg} alt={`Sample clergy portrait for ${m.year}; not confirmed as this person`} className="h-full w-full rounded-2xl object-cover object-[center_18%]" />
+                    <span className="absolute bottom-2 right-2 rounded-full bg-[#3D050F]/75 px-2.5 py-1 text-[10px] font-semibold text-white">Sample portrait</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -100,44 +146,35 @@ export const ChurchHistoryPage = () => {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-[11px] font-medium text-[#7B6B5C] mb-0">
+        <p className={`text-[11px] font-medium mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7B6B5C]'}`}>
           Church History / Main Categories
         </p>
-        <h1 className="font-serif text-2xl xl:text-3xl font-bold text-[#580917] mb-0">
+        <h1 className={`font-serif text-2xl xl:text-3xl font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
           St. Michael Church History
         </h1>
-        <p className="text-xs text-[#6E6259] mb-0">
-          Our Church • Our History • Our Faith — Exploring the foundational heritage of St. Michael Church, Woldiya.
-        </p>
       </div>
 
-      {/* Maroon & Seal Hero Banner */}
-      <div className={`relative overflow-hidden p-5 flex items-center gap-4 ${styles.maroonBanner}`}>
+      {/* Church image hero banner */}
+      <div className="relative isolate overflow-hidden min-h-40 sm:min-h-52 p-5 sm:p-7 flex items-center gap-3 rounded-2xl border border-[#E5B53B]/50 bg-white shadow-lg">
         <img
           src={churchHeroImg}
-          alt="St. Michael Church"
-          className="position-absolute top-0 end-0 h-100 w-50 object-cover opacity-35 d-none d-md-block"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 h-full w-[51%] object-cover"
+          style={{ maskImage: 'linear-gradient(to right, black 0%, black 88%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to right, black 0%, black 88%, transparent 100%)' }}
         />
         <img
-          src={felegeSealImg}
-          alt="Felege Mihret Seal"
-          className="relative z-10 w-16 h-16 rounded-full ring-2 ring-[#E5B53B] object-cover shrink-0"
+          src={churchArchiveImg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-y-0 right-0 h-full w-[51%] object-cover"
+          style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 100%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 100%)' }}
         />
-        <div className="relative z-10">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-white mb-1">
-            Felege Mihret • St. Michael Church History
-          </h2>
-          <p className="text-xs font-semibold text-[#E5B53B] mb-0">
-            ✦ Our Church • Our History • Our Faith ✦
-          </p>
-        </div>
       </div>
 
       {/* 4 Iconic Nav Cards */}
       <div>
-        <h3 className="text-sm font-bold text-[#580917] mb-2.5">
-          Iconic Main Nav Cards
-        </h3>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {churchHistoryData.cards.map((card, idx) => {
             const Icon = iconByCard[card.id] || Church;
@@ -151,15 +188,9 @@ export const ChurchHistoryPage = () => {
                   <div className="w-12 h-12 rounded-2xl bg-[#FBF2DA] text-[#C8941F] flex items-center justify-center mb-3">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h4 className="font-serif text-base font-bold text-[#580917] mb-1">
+                  <h4 className={`font-serif text-base font-bold mb-1 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
                     {card.title}
                   </h4>
-                  <span className="inline-block rounded-full bg-[#F5EBDA] px-2.5 py-0.5 text-[11px] font-semibold text-[#7A560B] mb-2">
-                    {card.badge}
-                  </span>
-                  <p className="text-xs text-[#6E6259] mb-0 leading-relaxed">
-                    {card.summary}
-                  </p>
                 </div>
                 <span
                   className={`btn btn-sm rounded-xl py-1.5 text-xs ${

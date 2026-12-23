@@ -599,7 +599,7 @@ export const auditData = {
           id: '1.1',
           title: 'Prepare monthly attendance report',
           responsible: 'Secretariat members',
-          description: 'Collect and organize student and teacher attendance records.',
+          description: 'Collect student and teacher attendance for the month, verify and organize the records by class, note absences and late arrivals, then prepare and submit a complete monthly attendance report for review.',
           status: 'Completed',
           evidence: 'Photo • Dec 5, 2026',
         },

@@ -12,7 +12,8 @@ import churchHeroImg from '../assets/church-hero.webp';
 import { volunteerData } from '../data/pagesData';
 import styles from './PagesShared.module.css';
 
-export const VolunteerPage = () => {
+export const VolunteerPage = ({ theme = 'light' }) => {
+  const isDark = theme === 'dark';
   const [statusFilter, setStatusFilter] = useState('All Activities');
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [joinedIds, setJoinedIds] = useState(['church-cleaning']);
@@ -155,13 +156,13 @@ export const VolunteerPage = () => {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-[11px] font-medium text-[#7B6B5C] mb-0">
+        <p className={`text-[11px] font-medium mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7B6B5C]'}`}>
           Volunteer Work / Overview
         </p>
-        <h1 className="font-serif text-2xl xl:text-3xl font-bold text-[#580917] mb-0">
+        <h1 className={`font-serif text-2xl xl:text-3xl font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
           Volunteer Work
         </h1>
-        <p className="text-xs text-[#6E6259] mb-0">
+        <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#6E6259]'}`}>
           Serve, Share, and Build Together — Support community programs and Sunday School activities.
         </p>
       </div>
@@ -222,7 +223,7 @@ export const VolunteerPage = () => {
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-1.5">
-                  <h3 className="font-serif text-base font-bold text-[#4B0D18] mb-0">
+                  <h3 className={`font-serif text-base font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#4B0D18]'}`}>
                     {act.title}
                   </h3>
                   <span
@@ -240,13 +241,13 @@ export const VolunteerPage = () => {
                 <p className="text-[11px] font-medium text-[#8C6108] mb-1.5">
                   {act.date} • {act.location}
                 </p>
-                <p className="text-xs text-[#6E6259] mb-0 line-clamp-2">
+                <p className={`text-xs mb-0 line-clamp-2 ${isDark ? 'text-[#D8C7B5]' : 'text-[#6E6259]'}`}>
                   {act.description}
                 </p>
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-[#F2E9D8]">
-                <span className="text-xs font-semibold text-[#580917]">
+                <span className={`text-xs font-semibold ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
                   View Details →
                 </span>
                 {isJoined && (

@@ -4,45 +4,57 @@ import {
   CalendarDays,
   CheckCircle2,
   ClipboardCheck,
-  Clock,
   TrendingUp,
-  Upload,
 } from 'lucide-react';
 import { auditData } from '../data/pagesData';
 import styles from './PagesShared.module.css';
 
-export const AuditPage = () => {
+export const AuditPage = ({ theme = 'light' }) => {
+  const isDark = theme === 'dark';
   const [classes, setClasses] = useState(auditData.classes);
   const [selectedClassId, setSelectedClassId] = useState(null);
-  const [selectedMonth, setSelectedMonth] = useState(auditData.monthLabel);
+  const [selectedMonth, setSelectedMonth] = useState(null);
 
   const selectedClass = classes.find((c) => c.id === selectedClassId) || null;
 
-  const toggleTaskStatus = (classId, taskId) => {
-    setClasses((prev) =>
-      prev.map((cls) => {
-        if (cls.id !== classId) return cls;
-        const updatedTasks = cls.tasks.map((task) => {
-          if (task.id !== taskId) return task;
-          const nextStatus =
-            task.status === 'Completed' ? 'Pending' : 'Completed';
-          return {
-            ...task,
-            status: nextStatus,
-            evidence:
-              nextStatus === 'Completed'
-                ? 'Verified • Dec 2026'
-                : task.evidence,
-          };
-        });
-        const doneCount = updatedTasks.filter(
-          (t) => t.status === 'Completed'
-        ).length;
-        const nextPercent = Math.round((doneCount / updatedTasks.length) * 100);
-        return { ...cls, tasks: updatedTasks, percent: nextPercent };
-      })
-    );
+  const setTaskStatus = (classId, taskId, status) => {
+    setClasses((prev) => prev.map((cls) => {
+      if (cls.id !== classId) return cls;
+      const updatedTasks = cls.tasks.map((task) => task.id !== taskId ? task : {
+        ...task,
+        status,
+        completedMonth: status === 'Completed' ? selectedMonth : null,
+        completedDate: status === 'Completed' ? new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : null,
+      });
+      const doneCount = updatedTasks.filter((task) => task.status === 'Completed').length;
+      return { ...cls, tasks: updatedTasks, percent: Math.round((doneCount / updatedTasks.length) * 100) };
+    }));
   };
+
+  const months = ["January 2026","February 2026","March 2026","April 2026","May 2026","June 2026","July 2026","August 2026","September 2026","October 2026","November 2026","December 2026"];
+
+  if (selectedClass && !selectedMonth) {
+    return (
+      <div className="space-y-4">
+        <div className={styles.pageHeader}>
+          <div>
+            <p className="text-[11px] font-medium text-[#7B6B5C] mb-0">Audit & Inspection / {selectedClass.name} / Monthly Reports</p>
+            <h1 className={`font-serif text-2xl xl:text-3xl font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>Select a Month for {selectedClass.name}</h1>
+            <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#6E6259]'}`}>Choose a month to view {selectedClass.name} tasks and progress.</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {months.map((month, index) => (
+            <button key={month} type="button" onClick={() => setSelectedMonth(month)} className={`text-left p-4 ${styles.interactiveCard} hover:border-[#E5B53B] transition-colors`}>
+              <span className="text-[11px] font-semibold text-[#8B7765]">{`MONTH ${String(index + 1).padStart(2, '0')}`}</span>
+              <span className={`mt-1 block text-base font-bold ${isDark ? 'text-[#F6D57A]' : 'text-[#4B0D18]'}`}>{month}</span>
+              <span className={`mt-3 inline-flex rounded-lg px-3 py-1 text-xs ${styles.goldBtn}`}>View month →</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   if (selectedClass) {
     const completedCount = selectedClass.tasks.filter(
@@ -62,10 +74,10 @@ export const AuditPage = () => {
               <ArrowLeft className="w-3.5 h-3.5" />
               Audit & Inspection / {selectedClass.name}
             </button>
-            <h1 className="font-serif text-2xl xl:text-3xl font-bold text-[#580917] mb-0">
+            <h1 className={`font-serif text-2xl xl:text-3xl font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
               {selectedClass.name}
             </h1>
-            <p className="text-xs text-[#6E6259] mb-0">
+              <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#6E6259]'}`}>
               {selectedMonth} • {selectedClass.department}
             </p>
           </div>
@@ -74,10 +86,10 @@ export const AuditPage = () => {
         {/* Monthly Progress Card */}
         <div className={`p-4 ${styles.surfaceCard}`}>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-bold text-[#580917]">
+            <span className={`text-sm font-bold ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
               Monthly Progress
             </span>
-            <span className="text-2xl font-bold text-[#580917]">
+            <span className={`text-2xl font-bold ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
               {selectedClass.percent}%
             </span>
           </div>
@@ -101,6 +113,11 @@ export const AuditPage = () => {
         <div className="space-y-2.5">
           {selectedClass.tasks.map((task) => {
             const isDone = task.status === 'Completed';
+            const taskStatuses = [
+              { label: 'Not Started', color: 'amber' },
+              { label: 'Partial Done', color: 'blue' },
+              { label: 'Completed', color: 'emerald' },
+            ];
             return (
               <div key={task.id} className={`p-4 ${styles.surfaceCard}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-1.5">
@@ -108,54 +125,37 @@ export const AuditPage = () => {
                     <span className="badge rounded-pill bg-[#580917] text-white text-[11px]">
                       {task.id}
                     </span>
-                    <h3 className="text-sm font-bold text-[#4B0D18] mb-0">
+                    <h3 className={`text-sm font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#4B0D18]'}`}>
                       {task.title}
                     </h3>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => toggleTaskStatus(selectedClass.id, task.id)}
-                    className={`btn btn-sm rounded-pill px-3 py-1 text-xs inline-flex items-center gap-1 border-0 ${
-                      isDone
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}
-                  >
-                    {isDone ? (
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                    ) : (
-                      <Clock className="w-3.5 h-3.5" />
-                    )}
-                    {task.status}
-                  </button>
+
                 </div>
 
-                <p className="text-[11px] font-semibold text-[#7A6C5E] mb-1">
+                <div className="flex w-full flex-nowrap gap-1.5 mb-2" role="group" aria-label={`Status for ${task.title}`}>
+                  {taskStatuses.map(({ label, color }) => {
+                    const selected = task.status === label || (label === 'Not Started' && task.status === 'Pending');
+                    const colors = {
+                      amber: selected ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100',
+                      blue: selected ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-800 hover:bg-blue-100',
+                      emerald: selected ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100',
+                    };
+                    return <button key={label} type="button" aria-pressed={selected} onClick={() => setTaskStatus(selectedClass.id, task.id, label)} className={`btn btn-sm flex-1 rounded-pill px-2 py-1.5 text-[10px] font-semibold border-0 whitespace-nowrap ${colors[color]}`}>{label}</button>;
+                  })}
+                </div>
+
+                <p className={`text-[11px] font-semibold mb-1 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7A6C5E]'}`}>
                   Responsible: {task.responsible}
                 </p>
-                <p className="text-xs text-[#5E5248] mb-2">{task.description}</p>
+                <p className={`text-xs mb-2 ${isDark ? 'text-[#E5DACA]' : 'text-[#5E5248]'}`}>{task.description}</p>
 
-                {task.evidence ? (
-                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-800 flex items-center justify-between">
-                    <span>Evidence Uploaded • {task.evidence}</span>
-                    <button
-                      type="button"
-                      onClick={() => toggleTaskStatus(selectedClass.id, task.id)}
-                      className="btn btn-link p-0 text-xs text-emerald-800 font-semibold"
-                    >
-                      Toggle
-                    </button>
+                {isDone && (
+                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-800">
+                    {task.evidence ? `Evidence Uploaded | ${task.evidence} | ` : ''}
+                    Completed for {task.completedMonth || selectedMonth}
+                    {task.completedDate ? ` | ${task.completedDate}` : ''}
                   </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => toggleTaskStatus(selectedClass.id, task.id)}
-                    className="w-full rounded-xl border border-dashed border-[#D3C1A3] bg-[#FDF8EE] py-2 px-3 text-xs text-[#6E6259] hover:border-[#580917] flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Upload className="w-3.5 h-3.5" />
-                    Upload Document or Mark Completed
-                  </button>
                 )}
               </div>
             );
@@ -173,27 +173,18 @@ export const AuditPage = () => {
     <div className="space-y-4">
       <div className={styles.pageHeader}>
         <div>
-          <p className="text-[11px] font-medium text-[#7B6B5C] mb-0">
+          <button type="button" onClick={() => setSelectedMonth(null)} className="btn btn-link p-0 text-xs font-semibold text-[#7A6248] mb-1">← All months</button>
+          <p className={`text-[11px] font-medium mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7B6B5C]'}`}>
             Audit & Inspection / Class Performance
           </p>
-          <h1 className="font-serif text-2xl xl:text-3xl font-bold text-[#580917] mb-0">
+          <h1 className={`font-serif text-2xl xl:text-3xl font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
             Audit & Inspection
           </h1>
-          <p className="text-xs text-[#6E6259] mb-0">
+          <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#6E6259]'}`}>
             Monitor monthly activities, inspect tasks, and track completion.
           </p>
         </div>
 
-        <select
-          value={selectedMonth}
-          onChange={(e) => setSelectedMonth(e.target.value)}
-          aria-label="Select inspection month"
-          className="form-select form-select-sm w-auto rounded-xl border-[#E2D4BC] text-xs font-semibold text-[#580917]"
-        >
-          <option value="December 2026">December 2026</option>
-          <option value="November 2026">November 2026</option>
-          <option value="October 2026">October 2026</option>
-        </select>
       </div>
 
       {/* Banner */}
@@ -212,12 +203,12 @@ export const AuditPage = () => {
       {/* 3 KPI Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className={`p-3.5 flex items-center gap-3 ${styles.surfaceCard}`}>
-          <div className="w-12 h-12 rounded-full border-4 border-[#580917] flex items-center justify-center text-xs font-bold text-[#580917] shrink-0">
+          <div className={`w-12 h-12 rounded-full border-4 flex items-center justify-center text-xs font-bold shrink-0 ${isDark ? 'border-[#F6D57A] text-[#F6D57A]' : 'border-[#580917] text-[#580917]'}`}>
             {avgPercent}%
           </div>
           <div>
-            <p className="text-xs text-[#7A6C5E] mb-0">Overall Task Completion</p>
-            <p className="text-sm font-bold text-[#4B0D18] mb-0">
+            <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7A6C5E]'}`}>Overall Task Completion</p>
+            <p className={`text-sm font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#4B0D18]'}`}>
               {avgPercent}% of all tasks completed
             </p>
           </div>
@@ -228,8 +219,8 @@ export const AuditPage = () => {
             <ClipboardCheck className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-[#7A6C5E] mb-0">Tasks Breakdown</p>
-            <p className="text-sm font-bold text-[#4B0D18] mb-0">
+            <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7A6C5E]'}`}>Tasks Breakdown</p>
+            <p className={`text-sm font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#4B0D18]'}`}>
               6/9 Departments Tracked
             </p>
           </div>
@@ -240,8 +231,8 @@ export const AuditPage = () => {
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-[#7A6C5E] mb-0">Top Performing Department</p>
-            <p className="text-sm font-bold text-[#580917] mb-0">
+            <p className={`text-xs mb-0 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7A6C5E]'}`}>Top Performing Department</p>
+            <p className={`text-sm font-bold mb-0 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
               Education Class (90%)
             </p>
           </div>
@@ -250,7 +241,7 @@ export const AuditPage = () => {
 
       {/* 6 Class Cards */}
       <div>
-        <h3 className="text-sm font-bold text-[#580917] mb-2 inline-flex items-center gap-1.5">
+        <h3 className={`text-sm font-bold mb-2 inline-flex items-center gap-1.5 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>
           <CalendarDays className="w-4 h-4" />
           Select a Class to Inspect
         </h3>
@@ -264,10 +255,10 @@ export const AuditPage = () => {
               }`}
             >
               <div>
-                <h4 className="text-sm font-bold text-[#4B0D18] mb-0.5">
+                <h4 className={`text-sm font-bold mb-0.5 ${isDark ? 'text-[#F6D57A]' : 'text-[#4B0D18]'}`}>
                   {cls.name}
                 </h4>
-                <p className="text-xs text-[#7A6C5E] mb-2.5">
+                <p className={`text-xs mb-2.5 ${isDark ? 'text-[#D8C7B5]' : 'text-[#7A6C5E]'}`}>
                   {cls.totalTasks} tasks • {cls.percent}% completed
                 </p>
                 <span
@@ -278,7 +269,7 @@ export const AuditPage = () => {
                   Inspect Tasks →
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-full border-[3px] border-[#580917] flex items-center justify-center text-xs font-bold text-[#580917] shrink-0">
+              <div className={`w-12 h-12 rounded-full border-[3px] flex items-center justify-center text-xs font-bold shrink-0 ${isDark ? 'border-[#F6D57A] text-[#F6D57A]' : 'border-[#580917] text-[#580917]'}`}>
                 {cls.percent}%
               </div>
             </div>
