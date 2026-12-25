@@ -104,13 +104,10 @@ export const SchoolHistoryPage = () => {
                   <p className="text-[11px] font-semibold text-[#8C6108] mb-2">
                     {card.am}
                   </p>
-                  <p className="text-xs text-[#6E6259] mb-0 leading-relaxed">
-                    {card.summary}
-                  </p>
                 </div>
 
                 <span
-                  className={`btn btn-sm rounded-xl py-1.5 text-[11px] ${
+                  className={`btn btn-sm w-full min-h-[54px] rounded-xl px-2 py-1.5 text-center text-[11px] leading-tight ${
                     idx === 2 ? styles.goldBtn : styles.maroonOutlineBtn
                   }`}
                 >

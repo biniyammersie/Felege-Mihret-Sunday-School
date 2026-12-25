@@ -125,14 +125,10 @@ export const ChurchHistoryPage = ({ theme = 'light' }) => {
             </p>
             <div className="space-y-4">
               {selectedCard.milestones?.map((m) => (
-                <div key={m.year} className={`grid min-h-28 grid-cols-1 sm:grid-cols-[1fr_140px] items-stretch gap-3 rounded-xl border px-2.5 py-0 ${isDark ? 'bg-[#2A1018] border-[#5B2733]' : 'bg-[#FDF8EE] border-[#EAE0CE]'}`}>
-                  <div className="flex flex-col justify-center py-2.5">
+                <div key={m.year} className={`rounded-xl border px-3.5 py-3 ${isDark ? 'bg-[#2A1018] border-[#5B2733]' : 'bg-[#FDF8EE] border-[#EAE0CE]'}`}>
+                  <div>
                     <p className={`text-base font-bold mb-1 ${isDark ? 'text-[#F6D57A]' : 'text-[#580917]'}`}>{m.year}</p>
                     <p className={`text-sm mb-0 ${isDark ? 'text-[#E5DACA]' : 'text-[#5E5248]'}`}>{m.detail}</p>
-                  </div>
-                  <div className="relative h-32 overflow-hidden rounded-2xl border border-[#EAE0CE] bg-[#F4EBDD]">
-                    <img src={currentAdministratorImg} alt={`Sample clergy portrait for ${m.year}; not confirmed as this person`} className="h-full w-full rounded-2xl object-cover object-[center_18%]" />
-                    <span className="absolute bottom-2 right-2 rounded-full bg-[#3D050F]/75 px-2.5 py-1 text-[10px] font-semibold text-white">Sample portrait</span>
                   </div>
                 </div>
               ))}
